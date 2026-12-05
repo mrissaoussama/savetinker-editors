@@ -1,8 +1,8 @@
 {
   "id": "community.generic-msgpack",
   "name": "MessagePack Save Editor",
-  "description": "Edits saves stored as MessagePack, common in Unity games using MessagePack-CSharp. Numbers, text and switches are rewritten in place.",
-  "version": "1.0.0",
+  "description": "MessagePack saves, common in Unity games.",
+  "version": "1.0.1",
   "api_version": 1,
   "authors": [
     "SaveTinker"

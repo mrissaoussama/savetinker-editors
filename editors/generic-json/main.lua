@@ -28,7 +28,7 @@ function build(ui, save)
     for _, name in ipairs(jsonFiles(save)) do
         local file = save:file(name)
         ui:page({ title = name, key = name }, function(page)
-            page:note("Keys and formatting stay as they are; only the values you change are rewritten.")
+            page:note("Only edited values change; formatting is kept.")
             doc(file):fill(page)
         end)
     end

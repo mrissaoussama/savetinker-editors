@@ -1,7 +1,6 @@
--- Shows a JSON document as pages of fields. The document comes from a source:
+-- Shows a JSON document as pages. Source:
 --   text()                 the current JSON text
 --   replace(start, stop, s) puts `s` in place of bytes start..stop (1-based, inclusive)
--- so the same screens work for plain JSON files and for JSON hidden inside compressed or encrypted saves.
 local scan = require("jsontree.scan")
 
 local tree = {}
@@ -38,7 +37,7 @@ function Doc:find(path)
     return root and scan.find(root, path)
 end
 
--- Reads the value through `path` every time, so undo, reset and the change list always see the save as it is.
+-- Re-reads through `path` so undo and reset see the current save.
 function Doc:bind(path, fallback)
     return st.bind(function()
         local node = self:find(path)
@@ -107,7 +106,7 @@ local function rows(doc, page, path, node, first, last, options)
     end
 end
 
--- Lists every child of `node`; long lists are split into pages of 200 so nothing is left out.
+-- Children of `node`, in pages of 200.
 function fill(doc, page, path, node, options)
     options = options or {}
     local count = #node.children

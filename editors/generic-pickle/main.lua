@@ -6,5 +6,5 @@ require("formats.editor").define{
         return file:size() >= 3 and file:u8(0) == 0x80 and file:u8(file:size() - 1) == 0x2E
     end,
     missing = "No file in this save is a Python pickle.",
-    note = "The pickle is read without running any code. Objects are shown by class name.",
+    note = "Read without running code. Objects are listed by class name.",
 }

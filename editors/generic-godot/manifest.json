@@ -1,8 +1,8 @@
 {
   "id": "community.generic-godot",
   "name": "Godot Save Editor",
-  "description": "Edits Godot 3 and 4 saves written with FileAccess.store_var or var_to_bytes: dictionaries, arrays, numbers, text and vectors. Text saves (.cfg) open in the INI editor.",
-  "version": "1.0.0",
+  "description": "Godot 3 and 4 store_var saves. Text .cfg saves open in the INI editor.",
+  "version": "1.0.1",
   "api_version": 1,
   "authors": [
     "SaveTinker"

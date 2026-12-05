@@ -1,6 +1,5 @@
--- Python pickles (protocols 0 to 5), as used by Ren'Py saves and many Python games. The pickle is
--- read without running anything: classes become named pages, dicts and lists become pages, and numbers,
--- text and switches are edited by rewriting just their opcode. FRAME lengths (protocol 4+) are kept right.
+-- Python pickles (protocols 0-5). Read without executing anything; scalars are edited by rewriting their
+-- opcode, and FRAME lengths (protocol 4+) are updated.
 local splice = require("formats.splice")
 
 local pickle = {}

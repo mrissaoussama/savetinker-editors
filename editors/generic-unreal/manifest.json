@@ -1,8 +1,8 @@
 {
   "id": "community.generic-unreal",
   "name": "Unreal Save Editor",
-  "description": "Edits Unreal Engine 4 and 5 save games (GVAS), plain or compressed (zlib, gzip, Unreal chunked). Numbers, switches and text, including inside structs, arrays and maps.",
-  "version": "1.2.0",
+  "description": "Unreal Engine 4 and 5 saves (GVAS), plain or compressed, including structs, arrays and maps.",
+  "version": "1.2.1",
   "api_version": 1,
   "authors": [
     "SaveTinker"

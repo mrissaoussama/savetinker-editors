@@ -1,8 +1,8 @@
 {
   "id": "community.generic-ini",
   "name": "INI Save Editor",
-  "description": "Edits saves stored as INI text (key = value), as written by GameMaker, Godot ConfigFile and many PC games. GameMaker ds_map values open as their own pages. Only the edited values change.",
-  "version": "1.0.0",
+  "description": "INI saves (GameMaker, Godot ConfigFile, PC games), including GameMaker ds_map values.",
+  "version": "1.0.1",
   "api_version": 1,
   "authors": [
     "SaveTinker"

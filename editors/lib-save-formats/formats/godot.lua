@@ -1,6 +1,5 @@
--- Godot binary variants, as written by FileAccess.store_var (a 32-bit length, then the value) or
--- var_to_bytes. Godot 3 and 4 number their types differently; both are tried. Values are rewritten in
--- place, and the length in front of each stored value is updated when text changes size.
+-- Godot binary variants (FileAccess.store_var / var_to_bytes). Godot 3 and 4 type numbers are both tried.
+-- Length prefixes are updated when text changes size.
 -- Encrypted files (FileAccess.open_encrypted) are not supported.
 local splice = require("formats.splice")
 

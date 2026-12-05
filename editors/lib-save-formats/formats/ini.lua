@@ -1,6 +1,5 @@
--- INI and similar key = value text: GameMaker saves, Godot ConfigFile (.cfg), many PC games' .ini saves.
--- Only the value text changes on edit, so comments, order and spacing stay as they were. GameMaker
--- ds_map values (hex) open as their own pages.
+-- INI-style key = value text (GameMaker, Godot ConfigFile, PC .ini saves). Edits touch only the value text.
+-- GameMaker ds_map values (hex) open as their own pages.
 local splice = require("formats.splice")
 local gmmap = require("formats.gmmap")
 

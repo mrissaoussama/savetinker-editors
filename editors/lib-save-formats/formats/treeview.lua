@@ -81,7 +81,7 @@ local function rows(page, model, path, node, first, last)
     for i = first, last do widget(page, model, childPath(path, i), node.children[i], i) end
 end
 
--- Every child of the node at `path`; long lists are split into pages of 200 so nothing is left out.
+-- Children of the node at `path`, in pages of 200.
 function fill(page, model, path)
     local root, reason = model.root()
     if not root then

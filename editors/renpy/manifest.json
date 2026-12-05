@@ -1,8 +1,8 @@
 {
   "id": "community.renpy",
   "name": "Ren'Py Save Editor",
-  "description": "Edits Ren'Py saves (.save) and persistent data: store variables and everything else the game pickled.",
-  "version": "1.0.0",
+  "description": "Ren'Py saves and persistent data.",
+  "version": "1.0.1",
   "api_version": 1,
   "authors": [
     "SaveTinker"

@@ -1,6 +1,5 @@
--- Protocol Buffers without a schema: fields are shown by number. A length-delimited field is shown as
--- a nested message when its bytes parse as one, as text when they are printable UTF-8, else as bytes.
--- Lengths nest, so an edit rebuilds the enclosing messages; untouched parts are copied byte for byte.
+-- Schemaless Protocol Buffers. Length-delimited fields show as a message, text or bytes, whichever parses.
+-- An edit rebuilds the enclosing messages.
 local protobuf = {}
 
 local function readVarint(data, pos, limit)

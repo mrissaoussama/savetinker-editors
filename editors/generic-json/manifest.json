@@ -1,8 +1,8 @@
 {
   "id": "community.generic-json",
   "name": "JSON Save Editor",
-  "description": "Edits any save stored as JSON text, common in Unity and other engine games. Values are changed in place, so the file keeps its formatting.",
-  "version": "1.1.0",
+  "description": "Any JSON save. Formatting is kept.",
+  "version": "1.1.1",
   "api_version": 1,
   "authors": [
     "SaveTinker"

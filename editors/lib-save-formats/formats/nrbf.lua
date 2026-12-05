@@ -1,6 +1,4 @@
--- .NET BinaryFormatter data (MS-NRBF), common in older Unity games' .dat saves. Records hold no
--- byte lengths, so numbers and strings are rewritten in place. Objects show as pages named after
--- their class; references to an object written elsewhere show its id.
+-- .NET BinaryFormatter (MS-NRBF). Records hold no byte lengths, so values are rewritten in place.
 local splice = require("formats.splice")
 
 local nrbf = {}

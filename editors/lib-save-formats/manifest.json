@@ -1,8 +1,8 @@
 {
   "id": "community.save-formats",
   "name": "Save formats library",
-  "description": "Shared Lua modules that read and write common save formats in place: INI, GameMaker ds_map, MessagePack, protobuf, .NET BinaryFormatter, Python pickle and Godot variants, with pages that show any of them as a tree. require(\"formats.<name>\").",
-  "version": "1.0.0",
+  "description": "Lua codecs for INI, GameMaker ds_map, MessagePack, protobuf, .NET BinaryFormatter, pickle and Godot, plus a tree view. require(\"formats.<name>\").",
+  "version": "1.0.1",
   "api_version": 1,
   "kind": "library",
   "authors": [

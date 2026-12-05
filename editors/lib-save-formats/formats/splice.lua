@@ -1,9 +1,7 @@
--- Codecs that know where each value sits write an edit by replacing only that value's bytes.
--- A node made by such a codec has:
+-- Replaces only an edited value's bytes. Nodes have:
 --   start, stop   byte positions in the raw data (1-based, inclusive)
 --   write(value)  the bytes for the new value
--- and, when an enclosing structure records a byte length, the codec passes fix(raw, at, delta) to
--- splice.apply, which corrects those lengths after the value grew or shrank by `delta` at `at`.
+-- Codecs with enclosing byte lengths pass fix(raw, at, delta) to splice.apply to correct them.
 local splice = {}
 
 local function changed(node)

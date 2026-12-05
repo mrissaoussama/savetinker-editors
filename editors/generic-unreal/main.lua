@@ -59,7 +59,7 @@ local function rows(page, file, nodes, prefix, first, last)
     for i = first, last do widget(page, file, nodes[i], prefix .. "/" .. i) end
 end
 
--- Long lists are split into pages of 200 so every entry can be reached.
+-- Long lists are split into pages of 200.
 function fill(page, file, nodes, prefix)
     if #nodes <= PAGE then return rows(page, file, nodes, prefix, 1, #nodes) end
     for first = 1, #nodes, PAGE do

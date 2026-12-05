@@ -37,7 +37,7 @@ function detect(save)
     return #slots(save) > 0, "Expected a 66296 byte save (0x.sav)."
 end
 
--- Stars are shown as numbers: the original uses star glyphs most console fonts lack.
+-- Stars as numbers: console fonts lack the glyph.
 local function starLabel(index)
     if index == 0 then return "None" end
     if index <= 12 then return string.format("%g stars", index / 2) end

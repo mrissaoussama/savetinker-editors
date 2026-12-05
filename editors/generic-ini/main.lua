@@ -12,5 +12,5 @@ require("formats.editor").define{
         return not extension or TEXT_EXTENSIONS[extension:lower()]
     end,
     missing = "No file in this save is INI text (key = value).",
-    note = "Comments, order and spacing stay as they are; only the values you change are rewritten.",
+    note = "Only edited values change; comments and layout are kept.",
 }

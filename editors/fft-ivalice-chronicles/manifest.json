@@ -1,8 +1,8 @@
 {
   "id": "community.fft-ivalice-chronicles",
   "name": "Final Fantasy Tactics: The Ivalice Chronicles Editor",
-  "description": "Gil, date, story progress, inventory, achievements, and each unit's stats, job, equipment, abilities, job levels and JP. Enhanced mode saves (Steam and Switch).",
-  "version": "1.1.0",
+  "description": "Gil, story, inventory, achievements and each unit's stats, jobs, equipment and abilities. Steam and Switch.",
+  "version": "1.1.1",
   "api_version": 1,
   "authors": [
     "sam-derby (Ivalice Companion)",

@@ -1,5 +1,4 @@
--- Reads JSON text into a tree that remembers where each value sits, so edits can replace
--- just that value and leave the rest of the file untouched.
+-- JSON parser that records each value's byte range, so edits replace only that value.
 local scan = {}
 
 local function fail(pos, message)

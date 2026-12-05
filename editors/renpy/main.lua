@@ -71,7 +71,7 @@ local function variables(page, model, root)
     local roots = root.children and root.children[1]
     if not roots or roots.kind ~= "map" then return end
     page:page({ title = "Variables", key = "variables" }, function(sub)
-        sub:note("Game variables, by name. Ren'Py may warn that the save was made elsewhere; that is expected after editing.")
+        sub:note("Ren'Py may warn the save was made elsewhere; that is expected after editing.")
         local current = model.root()
         local fresh = current and current.children and current.children[1]
         if not fresh then return end

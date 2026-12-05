@@ -1,8 +1,8 @@
 {
   "id": "community.hyrule-warriors-age-of-calamity",
   "name": "Hyrule Warriors: Age of Calamity Editor",
-  "description": "Rupees, every material (marked as discovered when added) and character levels.",
-  "version": "1.1.0",
+  "description": "Rupees, materials and character levels.",
+  "version": "1.1.1",
   "api_version": 1,
   "authors": [
     "Marc Robledo (original editor)",

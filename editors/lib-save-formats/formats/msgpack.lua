@@ -1,6 +1,4 @@
--- MessagePack (msgpack.org), used by many Unity games through MessagePack-CSharp.
--- Containers record element counts, not byte sizes, so a value is rewritten in place even when its
--- encoding grows. Extension values (such as LZ4 blocks) are shown but not edited.
+-- MessagePack. Containers store counts, not sizes, so values can grow in place. Extension values (LZ4) are read-only.
 local splice = require("formats.splice")
 
 local msgpack = {}

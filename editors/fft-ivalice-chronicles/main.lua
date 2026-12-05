@@ -1,12 +1,4 @@
--- FINAL FANTASY TACTICS - The Ivalice Chronicles (Enhanced) save editor.
---
--- Ported from sam-derby's Ivalice Companion (GPL-3.0):
---   https://github.com/sam-derby/Ivalice-Companion
--- which adapts Nelveska's TICSaveEditor (GPL-3.0):
---   https://github.com/Nelveska/TICSaveEditor
--- The UMIF container and data/CompressDict.bin come from Nenkai's FF16Tools (MIT, data/Nenkai-MIT.txt):
---   https://github.com/Nenkai/FF16Tools
--- Names in data/tables.json come from Ivalice Companion's bundled catalogues.
+-- Final Fantasy Tactics: The Ivalice Chronicles. Port of Ivalice Companion; credits in NOTICE.md.
 --
 -- On Steam the save is a PNG (enhanced.png) with an ffTo chunk holding a UMIF archive: XOR-masked,
 -- then raw deflate against a 32 KB preset dictionary. The payload is a 16-byte header and 50 manual
@@ -47,7 +39,6 @@ local JOB_LEVEL_JP = { 0, 100, 200, 400, 700, 1100, 1600, 2200, 3000 }
 local EMPTY_ITEM = 255
 local STAT_SCALE = 1638400
 
-------------------------------------------------------------------------------------------------
 -- Container
 
 -- UmifContainer.cs restarts the key for the 4-, 2- and 1-byte tail words.
@@ -164,7 +155,6 @@ function detect(save)
     return true
 end
 
-------------------------------------------------------------------------------------------------
 -- Helpers
 
 -- Writes several byte ranges as one repack and one undo step.
@@ -263,7 +253,6 @@ local function chapterOf(progress)
     return title or "Prologue"
 end
 
-------------------------------------------------------------------------------------------------
 -- Slots and units
 
 local function slotBase(slot) return HEADER + slot * SLOT_SIZE end
@@ -465,7 +454,6 @@ local function unitPage(ui, view, base, position)
     end)
 end
 
-------------------------------------------------------------------------------------------------
 -- Screen
 
 local function viewFor(save, ui)
@@ -537,9 +525,7 @@ function build(ui, save)
             if id > 0 and id < 0x105 and id ~= 254 and id ~= EMPTY_ITEM then ids[#ids + 1] = id end
         end
         table.sort(ids, function(a, b) return tables.items[tostring(a)] < tables.items[tostring(b)] end)
-        -- The party inventory only holds equipment and consumables; the game has no key items here.
-        -- Ids 256..260 (Materia Blade+, the Akademy set, Ring of Aptitude) are the later special items
-        -- normally handed out by the story or the Akademy.
+        -- Equipment and consumables only. Ids 256..260 are story/Akademy rewards.
         local function giveAll(withSpecial)
             local bytes = { view:bytes(base + COUNTS, 0x105):byte(1, -1) }
             for _, id in ipairs(ids) do

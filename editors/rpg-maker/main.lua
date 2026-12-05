@@ -249,7 +249,7 @@ function build(ui, save)
         inventory(page, ctx, "Items", "_items", d.items, "Item")
         inventory(page, ctx, "Weapons", "_weapons", d.weapons, "Weapon")
         inventory(page, ctx, "Armor", "_armors", d.armors, "Armor")
-        if not next(d.items) then page:note("Item names come from the game's data folder; add the game folder's save to see them.") end
+        if not next(d.items) then page:note("Add the save from the game folder to see item names.") end
     end)
 
     ui:page("Actors", function(page)
@@ -290,7 +290,7 @@ function build(ui, save)
 
     ui:page("Everything", function(page)
         slotPicker(page)
-        page:note("Every value in the save, for what the pages above do not cover.")
+        page:note("Every value in the save.")
         tree.document({
             text = function()
                 local current = load(file, name)
@@ -317,6 +317,5 @@ function build(ui, save)
         local map = child(doc.tree, {}, "map")
         local mapId = map and scan.find(map, { "_mapId" })
         if mapId then page:label{ label = "Map", value = tostring(mapId.value) } end
-        page:note("Changes are written back in the same format the game used (MV or MZ).")
     end)
 end
