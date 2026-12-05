@@ -22,7 +22,7 @@ local function systemFiles(save)
 end
 
 function detect(save)
-    return #systemFiles(save) > 0
+    return #systemFiles(save) > 0, "Expected system0.dat (or another systemN.dat) of " .. SAVE_SIZE .. " bytes."
 end
 
 function before_save(save)

@@ -8,14 +8,33 @@ local MAX_WEAPON_VALUE = 350
 
 local tables = st.json.decode(st.data("data/tables.json"))
 
-local function saveFile(save)
+local function slots(save)
+    local names = {}
     for _, name in ipairs(save:files()) do
-        if save:file(name):size() == SAVE_SIZE then return save:file(name) end
+        if save:file(name):size() == SAVE_SIZE then names[#names + 1] = name end
     end
+    return names
+end
+
+-- The slot picked on screen, or the first one; a picker is shown when the save has several.
+local slot
+local function saveFile(save, ui)
+    local names = slots(save)
+    if #names == 0 then return nil end
+    if ui then
+        slot = ui:state("slot", names[1])
+        if #names > 1 then
+            local options = {}
+            for i, name in ipairs(names) do options[i] = { value = name, label = name } end
+            ui:dropdown{ label = "Save file", bind = slot, options = options }
+        end
+    end
+    local name = slot and slot:get() or names[1]
+    return save:file(save:has(name) and name or names[1])
 end
 
 function detect(save)
-    return saveFile(save) ~= nil, "Expected a 66296 byte save (0x.sav)."
+    return #slots(save) > 0, "Expected a 66296 byte save (0x.sav)."
 end
 
 -- Stars are shown as numbers: the original uses star glyphs most console fonts lack.
@@ -69,7 +88,7 @@ local function weaponPage(page, file, slot)
 end
 
 function build(ui, save)
-    local file = saveFile(save)
+    local file = saveFile(save, ui)
 
     ui:page("Hearts", function(page)
         page:int{ label = "Hearts", bind = file:field(HEARTS, "u32"), max = 9999999, step = 1000,

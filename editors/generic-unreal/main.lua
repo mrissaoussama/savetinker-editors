@@ -1,20 +1,24 @@
 local gvas = require("st.gvas")
 
-local MAX_ROWS = 400
+local PAGE = 200
 
+-- Every file that holds an Unreal save, plain or packed (zlib, gzip or Unreal's chunked compression).
 local function saves(save)
     local found = {}
     for _, name in ipairs(save:files()) do
         local file = save:file(name)
-        if file:size() >= 4 and file:bytes(0, 4) == "GVAS" then found[#found + 1] = name end
+        if file:size() >= 4 then
+            local view, packing = gvas.open(file)
+            if view then found[#found + 1] = { name = name, view = view, packing = packing } end
+        end
     end
     return found
 end
 
 function detect(save)
-    local names = saves(save)
-    if #names == 0 then return false, "No Unreal save (GVAS) in this save data." end
-    local parsed, reason = gvas.parse(save:file(names[1]))
+    local found = saves(save)
+    if #found == 0 then return false, "No Unreal save (GVAS) in this save data." end
+    local parsed, reason = gvas.parse(found[1].view)
     if not parsed then return false, reason end
     return true
 end
@@ -51,20 +55,24 @@ local function widget(page, file, node, id)
     end
 end
 
+local function rows(page, file, nodes, prefix, first, last)
+    for i = first, last do widget(page, file, nodes[i], prefix .. "/" .. i) end
+end
+
+-- Long lists are split into pages of 200 so every entry can be reached.
 function fill(page, file, nodes, prefix)
-    for i, node in ipairs(nodes) do
-        if i > MAX_ROWS then
-            page:note((#nodes - MAX_ROWS) .. " more entries are not shown.")
-            break
-        end
-        widget(page, file, node, prefix .. "/" .. i)
+    if #nodes <= PAGE then return rows(page, file, nodes, prefix, 1, #nodes) end
+    for first = 1, #nodes, PAGE do
+        local last = math.min(first + PAGE - 1, #nodes)
+        page:page({ title = string.format("Entries %d to %d", first, last), key = prefix .. "#" .. first },
+            function(sub) rows(sub, file, nodes, prefix, first, last) end)
     end
 end
 
 function build(ui, save)
-    for _, name in ipairs(saves(save)) do
-        local file = save:file(name)
-        ui:page({ title = name, key = name }, function(page)
+    for _, found in ipairs(saves(save)) do
+        local file = found.view
+        ui:page({ title = found.name, key = found.name }, function(page)
             local parsed, reason = gvas.parse(file)
             if not parsed then
                 page:warning(reason)
@@ -72,8 +80,11 @@ function build(ui, save)
             end
             page:label{ label = "Engine", value = parsed.header.engine }
             page:label{ label = "Save class", value = parsed.header.class }
+            if found.packing ~= "plain" then
+                page:label{ label = "Stored", value = found.packing .. " compressed", help = "Edits are compressed again the same way." }
+            end
             page:separator()
-            fill(page, file, parsed.properties, name)
+            fill(page, file, parsed.properties, found.name)
         end)
     end
 end

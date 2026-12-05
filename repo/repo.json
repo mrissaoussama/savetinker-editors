@@ -4,21 +4,150 @@
   "homepage": "https://github.com/mrissaoussama/savetinker-editors",
   "api_version": 1,
   "platforms": [
-    "*",
+    "pc",
     "switch",
+    "*",
     "3ds"
   ],
   "editors": [
     {
-      "id": "community.generic-json",
-      "name": "JSON Save Editor",
-      "description": "Edits any save stored as JSON text, common in Unity and other engine games. Values are changed in place, so the file keeps its formatting.",
+      "id": "community.fft-ivalice-chronicles",
+      "name": "Final Fantasy Tactics: The Ivalice Chronicles Editor",
+      "description": "Gil, date, story progress, inventory, achievements, and each unit's stats, job, equipment, abilities, job levels and JP. Enhanced mode saves (Steam and Switch).",
+      "version": "1.1.0",
+      "api_version": 1,
+      "authors": [
+        "sam-derby (Ivalice Companion)",
+        "Nelveska (TICSaveEditor)",
+        "Nenkai (FF16Tools, UMIF and dictionary)",
+        "SaveTinker port"
+      ],
+      "source": "https://github.com/sam-derby/Ivalice-Companion",
+      "games": [
+        {
+          "platform": "pc",
+          "title_id": "00000000000F5460",
+          "name": "FINAL FANTASY TACTICS - The Ivalice Chronicles"
+        },
+        {
+          "platform": "switch",
+          "title_id": "010038B015560000",
+          "name": "FINAL FANTASY TACTICS - The Ivalice Chronicles"
+        }
+      ],
+      "download": "editors/community.fft-ivalice-chronicles-1.1.0.zip",
+      "sha256": "10237ebfba00b2c6dca9edebc9423501a0fa1070c3306f4b09efb59f40e9e10f",
+      "size": 32869
+    },
+    {
+      "id": "community.generic-binaryformatter",
+      "name": ".NET BinaryFormatter Save Editor",
+      "description": "Edits saves written by .NET BinaryFormatter (older Unity and XNA games): objects by class name, numbers and text rewritten in place.",
       "version": "1.0.0",
       "api_version": 1,
       "authors": [
         "SaveTinker"
       ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-binaryformatter",
+      "dependencies": [
+        "community.save-formats"
+      ],
+      "games": [
+        {
+          "platform": "*",
+          "title_id": "*",
+          "name": "Games with BinaryFormatter saves"
+        }
+      ],
+      "download": "editors/community.generic-binaryformatter-1.0.0.zip",
+      "sha256": "e58810c5af79b84e7292c3b00e8c6c2188b562c4bdc180cca707c784c5f8f6b7",
+      "size": 1201
+    },
+    {
+      "id": "community.generic-es3",
+      "name": "Easy Save 3 Editor",
+      "description": "Edits Unity saves written with Easy Save 3 (.es3), plain, compressed or encrypted. Encrypted files ask for the game's password; the default one is tried first.",
+      "version": "1.0.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-es3",
+      "dependencies": [
+        "community.json-tree"
+      ],
+      "games": [
+        {
+          "platform": "*",
+          "title_id": "*",
+          "name": "Unity games using Easy Save 3"
+        }
+      ],
+      "download": "editors/community.generic-es3-1.0.0.zip",
+      "sha256": "cbb601734051bb63d66c9c052a433b65f31f758138bdef66adf9cdb5e15e4b27",
+      "size": 2282
+    },
+    {
+      "id": "community.generic-godot",
+      "name": "Godot Save Editor",
+      "description": "Edits Godot 3 and 4 saves written with FileAccess.store_var or var_to_bytes: dictionaries, arrays, numbers, text and vectors. Text saves (.cfg) open in the INI editor.",
+      "version": "1.0.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-godot",
+      "dependencies": [
+        "community.save-formats"
+      ],
+      "games": [
+        {
+          "platform": "*",
+          "title_id": "*",
+          "name": "Godot games"
+        }
+      ],
+      "download": "editors/community.generic-godot-1.0.0.zip",
+      "sha256": "af47650d6e5f664d0ab0099836d89bb1c60619007fcd713a1ebbf27497e4dc45",
+      "size": 1218
+    },
+    {
+      "id": "community.generic-ini",
+      "name": "INI Save Editor",
+      "description": "Edits saves stored as INI text (key = value), as written by GameMaker, Godot ConfigFile and many PC games. GameMaker ds_map values open as their own pages. Only the edited values change.",
+      "version": "1.0.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-ini",
+      "dependencies": [
+        "community.save-formats"
+      ],
+      "games": [
+        {
+          "platform": "*",
+          "title_id": "*",
+          "name": "Games with INI saves"
+        }
+      ],
+      "download": "editors/community.generic-ini-1.0.0.zip",
+      "sha256": "0252067771757f31ff45e7301f6081f9af410a93f5a86eede51c36627b0632ec",
+      "size": 1433
+    },
+    {
+      "id": "community.generic-json",
+      "name": "JSON Save Editor",
+      "description": "Edits any save stored as JSON text, common in Unity and other engine games. Values are changed in place, so the file keeps its formatting.",
+      "version": "1.1.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
       "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-json",
+      "dependencies": [
+        "community.json-tree"
+      ],
       "games": [
         {
           "platform": "*",
@@ -26,15 +155,87 @@
           "name": "Games with JSON saves"
         }
       ],
-      "download": "editors/community.generic-json-1.0.0.zip",
-      "sha256": "a72af4f318bc9d46d58de852617ef3c92e81b19cabd37ca6947bf33342a8c5ac",
-      "size": 3512
+      "download": "editors/community.generic-json-1.1.0.zip",
+      "sha256": "b33990e736900c50e1508dd76ae41282c5686d5b8ba10a7328ca130aa2d160c5",
+      "size": 1504
+    },
+    {
+      "id": "community.generic-msgpack",
+      "name": "MessagePack Save Editor",
+      "description": "Edits saves stored as MessagePack, common in Unity games using MessagePack-CSharp. Numbers, text and switches are rewritten in place.",
+      "version": "1.0.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-msgpack",
+      "dependencies": [
+        "community.save-formats"
+      ],
+      "games": [
+        {
+          "platform": "*",
+          "title_id": "*",
+          "name": "Games with MessagePack saves"
+        }
+      ],
+      "download": "editors/community.generic-msgpack-1.0.0.zip",
+      "sha256": "dee546d7f9f7a6575fa07ed9f41d081e3f5d0906ce74cb742fa2faaee3f3c870",
+      "size": 1201
+    },
+    {
+      "id": "community.generic-pickle",
+      "name": "Python Pickle Save Editor",
+      "description": "Edits saves written with Python pickle (pygame and other Python games). Objects show by class name; numbers, text and switches are rewritten in place. Ren'Py saves have their own editor.",
+      "version": "1.0.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-pickle",
+      "dependencies": [
+        "community.save-formats"
+      ],
+      "games": [
+        {
+          "platform": "*",
+          "title_id": "*",
+          "name": "Python games"
+        }
+      ],
+      "download": "editors/community.generic-pickle-1.0.0.zip",
+      "sha256": "704704cfe0288de8b6456aba8210662bf7c48790efa4414888f8b4b9b1f065ec",
+      "size": 1315
+    },
+    {
+      "id": "community.generic-protobuf",
+      "name": "Protobuf Save Editor",
+      "description": "Edits saves stored as Protocol Buffers without knowing the schema: fields are listed by number, nested messages open as pages.",
+      "version": "1.0.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-protobuf",
+      "dependencies": [
+        "community.save-formats"
+      ],
+      "games": [
+        {
+          "platform": "*",
+          "title_id": "*",
+          "name": "Games with protobuf saves"
+        }
+      ],
+      "download": "editors/community.generic-protobuf-1.0.0.zip",
+      "sha256": "2783c3e0c51aa20c499fa5b8e401cf26f88ee906c6494416ddb9c57567e760ee",
+      "size": 1246
     },
     {
       "id": "community.generic-unreal",
       "name": "Unreal Save Editor",
-      "description": "Edits Unreal Engine 4 and 5 save games (GVAS). Numbers, switches and text, including inside structs, arrays and maps.",
-      "version": "1.1.0",
+      "description": "Edits Unreal Engine 4 and 5 save games (GVAS), plain or compressed (zlib, gzip, Unreal chunked). Numbers, switches and text, including inside structs, arrays and maps.",
+      "version": "1.2.0",
       "api_version": 1,
       "authors": [
         "SaveTinker"
@@ -47,15 +248,15 @@
           "name": "Unreal Engine games"
         }
       ],
-      "download": "editors/community.generic-unreal-1.1.0.zip",
-      "sha256": "b60a47a15d7c7c6f078f8ff6b7dae972d3f0e1e64312236f8ce3742432351d47",
-      "size": 1951
+      "download": "editors/community.generic-unreal-1.2.0.zip",
+      "sha256": "295f99c9132b5012ac7d129f1fdd8a775561d71c7212f37ff76a0f4fc5cc25fb",
+      "size": 2238
     },
     {
       "id": "community.hyrule-warriors-age-of-calamity",
       "name": "Hyrule Warriors: Age of Calamity Editor",
       "description": "Rupees, every material (marked as discovered when added) and character levels.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -69,15 +270,15 @@
           "name": "Hyrule Warriors: Age of Calamity"
         }
       ],
-      "download": "editors/community.hyrule-warriors-age-of-calamity-1.0.0.zip",
-      "sha256": "fce713d9fc01650229894739923d2fbd5a2b3a2f85d89380dd8b34f372afa454",
-      "size": 3922
+      "download": "editors/community.hyrule-warriors-age-of-calamity-1.1.0.zip",
+      "sha256": "c21bec46a73ff51c82e9cb05906f76f56ebdc95a1760dad0bfac3435f5e112d4",
+      "size": 4150
     },
     {
       "id": "community.kid-icarus-uprising",
       "name": "Kid Icarus: Uprising Editor",
       "description": "Hearts, hearts offered to the goddesses, every gameplay stat, and the stars and modifiers of each weapon.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -96,15 +297,15 @@
           "name": "Kid Icarus: Uprising (EUR)"
         }
       ],
-      "download": "editors/community.kid-icarus-uprising-1.0.0.zip",
-      "sha256": "5703f68514ea48fe8d756068bc640e171ab84f898bcf91688a5264efa94812c0",
-      "size": 5704
+      "download": "editors/community.kid-icarus-uprising-1.1.0.zip",
+      "sha256": "f2b4f88fc25573637670b52110e75c2446d37380ef1b50f184b9bd7551a0efe7",
+      "size": 5919
     },
     {
       "id": "community.mario-kart-7",
       "name": "Mario Kart 7 Editor",
       "description": "Coins, StreetPass and online stats, player name, and unlocks for cups, characters and kart parts.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -126,22 +327,54 @@
           "platform": "3ds",
           "title_id": "0004000000030800",
           "name": "Mario Kart 7 (USA)"
+        },
+        {
+          "platform": "3ds",
+          "title_id": "0004000000030A00",
+          "name": "Mario Kart 7 (KOR)"
         }
       ],
-      "download": "editors/community.mario-kart-7-1.0.0.zip",
-      "sha256": "75b9a9981436782c4303da3f1154cd86b9f9725e8eaf77a73b81aa6e1f11ac18",
-      "size": 1616
+      "download": "editors/community.mario-kart-7-1.1.0.zip",
+      "sha256": "1ed801ac208ad1736429b3da6cabc2a9dcd3bdbce1596c3212e9e03a3483c1f7",
+      "size": 1671
     },
     {
-      "id": "community.rpg-maker",
-      "name": "RPG Maker MV/MZ Save Editor",
-      "description": "Gold, items, party members, switches and variables in RPG Maker MV (.rpgsave) and MZ (.rmmzsave) games. Names come from the game's data folder when it is next to the save.",
+      "id": "community.renpy",
+      "name": "Ren'Py Save Editor",
+      "description": "Edits Ren'Py saves (.save) and persistent data: store variables and everything else the game pickled.",
       "version": "1.0.0",
       "api_version": 1,
       "authors": [
         "SaveTinker"
       ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/renpy",
+      "dependencies": [
+        "community.save-formats"
+      ],
+      "games": [
+        {
+          "platform": "*",
+          "title_id": "*",
+          "name": "Ren'Py games"
+        }
+      ],
+      "download": "editors/community.renpy-1.0.0.zip",
+      "sha256": "32265c8c986786c99c68b0440459b95059275973527b86190c2e34925867b1bf",
+      "size": 2548
+    },
+    {
+      "id": "community.rpg-maker",
+      "name": "RPG Maker MV/MZ Save Editor",
+      "description": "Gold, items, party members, switches and variables in RPG Maker MV (.rpgsave) and MZ (.rmmzsave) games. Names come from the game's data folder when it is next to the save.",
+      "version": "1.1.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
       "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/rpg-maker",
+      "dependencies": [
+        "community.json-tree"
+      ],
       "games": [
         {
           "platform": "*",
@@ -149,9 +382,9 @@
           "name": "RPG Maker MV and MZ games"
         }
       ],
-      "download": "editors/community.rpg-maker-1.0.0.zip",
-      "sha256": "9db4625a22914f8f6cbe86b24aacf4c7c3fe72ee483102024af4bdb7f86d11d9",
-      "size": 6782
+      "download": "editors/community.rpg-maker-1.1.0.zip",
+      "sha256": "c1bc1517424e24dce4afd4cb2337e826d5cd05d6cbd081553bd8c3aaf78bdd51",
+      "size": 5646
     },
     {
       "id": "community.super-kirby-clash",
@@ -172,8 +405,40 @@
         }
       ],
       "download": "editors/community.super-kirby-clash-1.0.0.zip",
-      "sha256": "d1ba4b11317212c035d1f24dc09456f0a5a5cfe2bd2b40c3b7ae12d56549c58c",
+      "sha256": "32e709a73a2c35fbd372c5229868deb10e0e2e01c828a46ef2d18ac5b08c2dbd",
       "size": 1244
+    }
+  ],
+  "libraries": [
+    {
+      "id": "community.json-tree",
+      "name": "JSON tree library",
+      "description": "Shared Lua modules for editors of JSON saves: a scanner that keeps each value's position, and pages that show and edit the whole tree. require(\"jsontree.tree\") and require(\"jsontree.scan\").",
+      "version": "1.0.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/lib-json-tree",
+      "kind": "library",
+      "download": "editors/community.json-tree-1.0.0.zip",
+      "sha256": "ea620d8f6e5d178df66417e54c1c8a7032468788aa98e5efa9c8a3e0325cb662",
+      "size": 4054
+    },
+    {
+      "id": "community.save-formats",
+      "name": "Save formats library",
+      "description": "Shared Lua modules that read and write common save formats in place: INI, GameMaker ds_map, MessagePack, protobuf, .NET BinaryFormatter, Python pickle and Godot variants, with pages that show any of them as a tree. require(\"formats.<name>\").",
+      "version": "1.0.0",
+      "api_version": 1,
+      "authors": [
+        "SaveTinker"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/lib-save-formats",
+      "kind": "library",
+      "download": "editors/community.save-formats-1.0.0.zip",
+      "sha256": "afeb3fc2e105488df6f4ce2e10a131520812b1380b4636be534702bb3b3f7f12",
+      "size": 19994
     }
   ]
 }

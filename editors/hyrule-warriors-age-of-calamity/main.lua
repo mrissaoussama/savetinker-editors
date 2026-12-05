@@ -9,14 +9,33 @@ local CHARACTER_SIZE = 30
 
 local tables = st.json.decode(st.data("data/tables.json"))
 
-local function saveFile(save)
+local function slots(save)
+    local names = {}
     for _, name in ipairs(save:files()) do
-        if name:match("svdt$") and save:file(name):size() == SAVE_SIZE then return save:file(name) end
+        if name:match("svdt$") and save:file(name):size() == SAVE_SIZE then names[#names + 1] = name end
     end
+    return names
+end
+
+-- The slot picked on screen, or the first one; a picker is shown when the save has several.
+local slot
+local function saveFile(save, ui)
+    local names = slots(save)
+    if #names == 0 then return nil end
+    if ui then
+        slot = ui:state("slot", names[1])
+        if #names > 1 then
+            local options = {}
+            for i, name in ipairs(names) do options[i] = { value = name, label = name } end
+            ui:dropdown{ label = "Save file", bind = slot, options = options }
+        end
+    end
+    local name = slot and slot:get() or names[1]
+    return save:file(save:has(name) and name or names[1])
 end
 
 function detect(save)
-    return saveFile(save) ~= nil, "Expected an svdt save of 1 MB."
+    return #slots(save) > 0, "Expected an svdt save of 1 MB."
 end
 
 -- Adding a material the save has never seen also marks it as discovered, as the game would.
@@ -41,7 +60,7 @@ local function categories()
 end
 
 function build(ui, save)
-    local file = saveFile(save)
+    local file = saveFile(save, ui)
 
     ui:page("Rupees", function(page)
         page:int{ label = "Rupees", bind = file:field(RUPEES, "u32"), max = 9999999, step = 1000,

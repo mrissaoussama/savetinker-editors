@@ -1,0 +1,22 @@
+{
+  "id": "community.generic-es3",
+  "name": "Easy Save 3 Editor",
+  "description": "Edits Unity saves written with Easy Save 3 (.es3), plain, compressed or encrypted. Encrypted files ask for the game's password; the default one is tried first.",
+  "version": "1.0.0",
+  "api_version": 1,
+  "authors": [
+    "SaveTinker"
+  ],
+  "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-es3",
+  "icon": "icon.png",
+  "games": [
+    {
+      "platform": "*",
+      "title_id": "*",
+      "name": "Unity games using Easy Save 3"
+    }
+  ],
+  "dependencies": [
+    "community.json-tree"
+  ]
+}

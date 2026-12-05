@@ -1,0 +1,10 @@
+{
+  "id": "community.json-tree",
+  "name": "JSON tree library",
+  "description": "Shared Lua modules for editors of JSON saves: a scanner that keeps each value's position, and pages that show and edit the whole tree. require(\"jsontree.tree\") and require(\"jsontree.scan\").",
+  "version": "1.0.0",
+  "api_version": 1,
+  "kind": "library",
+  "authors": ["SaveTinker"],
+  "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/lib-json-tree"
+}

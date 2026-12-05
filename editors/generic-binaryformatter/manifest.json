@@ -1,0 +1,22 @@
+{
+  "id": "community.generic-binaryformatter",
+  "name": ".NET BinaryFormatter Save Editor",
+  "description": "Edits saves written by .NET BinaryFormatter (older Unity and XNA games): objects by class name, numbers and text rewritten in place.",
+  "version": "1.0.0",
+  "api_version": 1,
+  "authors": [
+    "SaveTinker"
+  ],
+  "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-binaryformatter",
+  "icon": "icon.png",
+  "games": [
+    {
+      "platform": "*",
+      "title_id": "*",
+      "name": "Games with BinaryFormatter saves"
+    }
+  ],
+  "dependencies": [
+    "community.save-formats"
+  ]
+}

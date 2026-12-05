@@ -1,4 +1,5 @@
-local scan = require("scan")
+local tree = require("jsontree.tree")
+local scan = tree.scan
 local codec = require("codec")
 
 local PARAMS = { "Max HP", "Max MP", "Attack", "Defense", "M. Attack", "M. Defense", "Agility", "Luck" }
@@ -285,6 +286,21 @@ function build(ui, save)
                 p:label{ label = label, key = key, value = node.kind }
             end
         end)
+    end)
+
+    ui:page("Everything", function(page)
+        slotPicker(page)
+        page:note("Every value in the save, for what the pages above do not cover.")
+        tree.document({
+            text = function()
+                local current = load(file, name)
+                return current and current.text or ""
+            end,
+            replace = function(start, stop, piece)
+                local current = assert(load(file, name))
+                store(file, current, current.text:sub(1, start - 1) .. piece .. current.text:sub(stop + 1))
+            end,
+        }):fill(page)
     end)
 
     ui:page("Other", function(page)

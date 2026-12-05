@@ -1,0 +1,22 @@
+{
+  "id": "community.generic-pickle",
+  "name": "Python Pickle Save Editor",
+  "description": "Edits saves written with Python pickle (pygame and other Python games). Objects show by class name; numbers, text and switches are rewritten in place. Ren'Py saves have their own editor.",
+  "version": "1.0.0",
+  "api_version": 1,
+  "authors": [
+    "SaveTinker"
+  ],
+  "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-pickle",
+  "icon": "icon.png",
+  "games": [
+    {
+      "platform": "*",
+      "title_id": "*",
+      "name": "Python games"
+    }
+  ],
+  "dependencies": [
+    "community.save-formats"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "community.generic-godot",
+  "name": "Godot Save Editor",
+  "description": "Edits Godot 3 and 4 saves written with FileAccess.store_var or var_to_bytes: dictionaries, arrays, numbers, text and vectors. Text saves (.cfg) open in the INI editor.",
+  "version": "1.0.0",
+  "api_version": 1,
+  "authors": [
+    "SaveTinker"
+  ],
+  "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-godot",
+  "icon": "icon.png",
+  "games": [
+    {
+      "platform": "*",
+      "title_id": "*",
+      "name": "Godot games"
+    }
+  ],
+  "dependencies": [
+    "community.save-formats"
+  ]
+}

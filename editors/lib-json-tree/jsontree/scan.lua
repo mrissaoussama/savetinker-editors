@@ -59,6 +59,21 @@ local function array(text, pos)
     end
 end
 
+-- Integers too big for a 64-bit Lua integer (Steam ids, hashes) stay text, so they are never rounded.
+local function number(node, raw)
+    if raw:find("[.eE]") then
+        node.float = true
+        node.value = tonumber(raw)
+        return
+    end
+    local integer = math.tointeger(tonumber(raw))
+    if integer and tostring(integer) == raw:gsub("^(-?)0+(%d)", "%1%2") then
+        node.value = integer
+    else
+        node.kind, node.value = "bignum", raw
+    end
+end
+
 function value(text, pos)
     local c = text:sub(pos, pos)
     if c == "{" then return object(text, pos) end
@@ -80,13 +95,14 @@ function value(text, pos)
     if not stop then fail(pos, "unexpected character") end
     local raw = text:sub(pos, stop)
     local node = { kind = kind, start = pos, stop = stop }
-    if kind ~= "null" then
+    if kind == "number" then
+        number(node, raw)
+    elseif kind == "bool" then
+        node.value = raw == "true"
+    elseif kind == "string" then
         local ok, decoded = pcall(st.json.decode, raw)
-        if ok then node.value = decoded
-        elseif kind == "string" then node.kind, node.value = "binary", raw
-        else fail(pos, "bad " .. kind) end
+        if ok then node.value = decoded else node.kind, node.value = "binary", raw end
     end
-    node.float = kind == "number" and raw:find("[.eE]") ~= nil
     return node, stop + 1
 end
 
@@ -99,7 +115,9 @@ function scan.parse(text)
         if type(tree) == "table" and tree.scan then return nil, tree.message end
         error(tree, 0)
     end
-    if skip(text, pos) <= #text then return nil, "text after the JSON value" end
+    -- Some engines end the text with NUL bytes.
+    local rest = skip(text, pos)
+    if rest <= #text and not text:sub(rest):match("^%z*$") then return nil, "text after the JSON value" end
     return tree
 end
 
@@ -114,6 +132,21 @@ function scan.find(tree, path)
         node = found
     end
     return node
+end
+
+-- JSON text for `value` written where `node` was, keeping integers as integers.
+function scan.encode(node, value)
+    if node.kind == "bool" or type(value) == "boolean" then return value and "true" or "false" end
+    if node.kind == "bignum" then
+        local digits = tostring(value)
+        if not digits:match("^-?%d+$") then error("a whole number is needed") end
+        return digits
+    end
+    if node.kind == "number" and not node.float then
+        return string.format("%d", math.tointeger(value) or math.floor(value))
+    end
+    if node.kind == "number" and math.type(value) == "integer" then return string.format("%d.0", value) end
+    return st.json.encode(value)
 end
 
 return scan

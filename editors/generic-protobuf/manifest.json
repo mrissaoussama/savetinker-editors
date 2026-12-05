@@ -1,0 +1,22 @@
+{
+  "id": "community.generic-protobuf",
+  "name": "Protobuf Save Editor",
+  "description": "Edits saves stored as Protocol Buffers without knowing the schema: fields are listed by number, nested messages open as pages.",
+  "version": "1.0.0",
+  "api_version": 1,
+  "authors": [
+    "SaveTinker"
+  ],
+  "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-protobuf",
+  "icon": "icon.png",
+  "games": [
+    {
+      "platform": "*",
+      "title_id": "*",
+      "name": "Games with protobuf saves"
+    }
+  ],
+  "dependencies": [
+    "community.save-formats"
+  ]
+}

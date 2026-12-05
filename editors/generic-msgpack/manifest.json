@@ -1,0 +1,22 @@
+{
+  "id": "community.generic-msgpack",
+  "name": "MessagePack Save Editor",
+  "description": "Edits saves stored as MessagePack, common in Unity games using MessagePack-CSharp. Numbers, text and switches are rewritten in place.",
+  "version": "1.0.0",
+  "api_version": 1,
+  "authors": [
+    "SaveTinker"
+  ],
+  "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/generic-msgpack",
+  "icon": "icon.png",
+  "games": [
+    {
+      "platform": "*",
+      "title_id": "*",
+      "name": "Games with MessagePack saves"
+    }
+  ],
+  "dependencies": [
+    "community.save-formats"
+  ]
+}
