@@ -21,6 +21,16 @@ local function systemFiles(save)
     return files
 end
 
+-- The app runs build even when detect fails, after showing its warning; show what was found instead of fields.
+local function unsupported(ui, save, expected)
+    ui:page("Save", function(page)
+        page:warning("This save is not in the format this editor knows (" .. expected .. ").")
+        for _, name in ipairs(save:files()) do
+            page:label{ label = name, value = save:file(name):size() .. " bytes" }
+        end
+    end)
+end
+
 function detect(save)
     return #systemFiles(save) > 0, "Expected system0.dat (or another systemN.dat) of " .. SAVE_SIZE .. " bytes."
 end
@@ -42,6 +52,7 @@ end
 
 function build(ui, save)
     local files = systemFiles(save)
+    if #files == 0 then return unsupported(ui, save, "systemN.dat, " .. SAVE_SIZE .. " bytes") end
     local options = {}
     for i, name in ipairs(files) do options[i] = { value = name, label = name } end
     local current = ui:state("file", files[1])

@@ -11,12 +11,23 @@ local function saveFile(save)
     if save:has("savedata.dat") and save:file("savedata.dat"):size() == SAVE_SIZE then return save:file("savedata.dat") end
 end
 
+-- The app runs build even when detect fails, after showing its warning; show what was found instead of fields.
+local function unsupported(ui, save, expected)
+    ui:page("Save", function(page)
+        page:warning("This save is not in the format this editor knows (" .. expected .. ").")
+        for _, name in ipairs(save:files()) do
+            page:label{ label = name, value = save:file(name):size() .. " bytes" }
+        end
+    end)
+end
+
 function detect(save)
     return saveFile(save) ~= nil, "Expected savedata.dat of 54344 bytes."
 end
 
 function build(ui, save)
     local file = saveFile(save)
+    if not file then return unsupported(ui, save, "savedata.dat, " .. SAVE_SIZE .. " bytes") end
 
     ui:page("Gem apples", function(page)
         page:int{ label = "Gem apples", bind = file:field(0x3ef0, "u32"), max = 99999, step = 100,

@@ -1,0 +1,12 @@
+{
+  "id": "community.kirbys-blowout-blast",
+  "name": "Kirby's Blowout Blast Editor",
+  "description": "Unlocks the amiibo statues and puzzles.",
+  "version": "1.0.1",
+  "api_version": 1,
+  "authors": ["Marc Robledo (original editor)", "SaveTinker port"],
+  "source": "https://github.com/marcrobledo/savegame-editors/tree/master/kirbys-blowout-blast",
+  "games": [
+    {"platform": "3ds", "title_id": "0004000000196F00", "name": "Kirby's Blowout Blast"}
+  ]
+}

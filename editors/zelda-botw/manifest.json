@@ -1,0 +1,12 @@
+{
+  "id": "community.zelda-botw",
+  "name": "Zelda: Breath of the Wild Editor",
+  "description": "Rupees, mons, hearts, stamina, relics, Korok seeds, boss counters and inventory amounts.",
+  "version": "1.0.3",
+  "api_version": 1,
+  "authors": ["Marc Robledo (original editor)", "MrCheeze (item names)", "SaveTinker port"],
+  "source": "https://github.com/marcrobledo/savegame-editors/tree/master/zelda-botw",
+  "games": [
+    {"platform": "switch", "title_id": "01007EF00011E000", "name": "The Legend of Zelda: Breath of the Wild"}
+  ]
+}

@@ -10,6 +10,10 @@ https://raw.githubusercontent.com/mrissaoussama/savetinker-editors/main/repo/rep
 |---|---|
 | Mario Kart 7 | 3DS |
 | Kid Icarus: Uprising | 3DS |
+| Team Kirby Clash Deluxe | 3DS |
+| Kirby's Blowout Blast | 3DS |
+| Super Smash Bros. Ultimate | Switch, Switch 2 |
+| Zelda: Breath of the Wild | Switch, Switch 2 |
 | Super Kirby Clash | Switch, Switch 2 |
 | Hyrule Warriors: Age of Calamity | Switch, Switch 2 |
 | The Legend of Zelda: Ocarina of Time | Switch 2 |

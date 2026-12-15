@@ -256,7 +256,7 @@
       "id": "community.hyrule-warriors-age-of-calamity",
       "name": "Hyrule Warriors: Age of Calamity Editor",
       "description": "Rupees, materials and character levels.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -270,15 +270,15 @@
           "name": "Hyrule Warriors: Age of Calamity"
         }
       ],
-      "download": "editors/community.hyrule-warriors-age-of-calamity-1.1.1.zip",
-      "sha256": "d6feceb7c6d456081a908a1d7fa8ebd2624001f7f54dd8f5458059107729eee9",
-      "size": 4126
+      "download": "editors/community.hyrule-warriors-age-of-calamity-1.1.2.zip",
+      "sha256": "5211d225a99f3230e160fa3201c72b5c5c97e50ed7480d2db0ed0849156fc2b4",
+      "size": 4290
     },
     {
       "id": "community.kid-icarus-uprising",
       "name": "Kid Icarus: Uprising Editor",
       "description": "Hearts, hearts offered to the goddesses, every gameplay stat, and the stars and modifiers of each weapon.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -297,15 +297,37 @@
           "name": "Kid Icarus: Uprising (EUR)"
         }
       ],
-      "download": "editors/community.kid-icarus-uprising-1.1.1.zip",
-      "sha256": "2c43d0374fbb89744fa012d43185ad3d3758ae071215bf7f8f0a15c04e81509b",
-      "size": 5895
+      "download": "editors/community.kid-icarus-uprising-1.1.2.zip",
+      "sha256": "f4a13a987f8839d4ae82c6697b0b91bb285007ebabf9fddcee47696d1da1f11f",
+      "size": 6052
+    },
+    {
+      "id": "community.kirbys-blowout-blast",
+      "name": "Kirby's Blowout Blast Editor",
+      "description": "Unlocks the amiibo statues and puzzles.",
+      "version": "1.0.1",
+      "api_version": 1,
+      "authors": [
+        "Marc Robledo (original editor)",
+        "SaveTinker port"
+      ],
+      "source": "https://github.com/marcrobledo/savegame-editors/tree/master/kirbys-blowout-blast",
+      "games": [
+        {
+          "platform": "3ds",
+          "title_id": "0004000000196F00",
+          "name": "Kirby's Blowout Blast"
+        }
+      ],
+      "download": "editors/community.kirbys-blowout-blast-1.0.1.zip",
+      "sha256": "f8a6a75713c73d3422e84a3726feee2bb0bd709b915218ab718ed5c0180185e6",
+      "size": 1168
     },
     {
       "id": "community.mario-kart-7",
       "name": "Mario Kart 7 Editor",
       "description": "Coins, StreetPass and online stats, player name, and unlocks for cups, characters and kart parts.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -334,9 +356,9 @@
           "name": "Mario Kart 7 (KOR)"
         }
       ],
-      "download": "editors/community.mario-kart-7-1.1.1.zip",
-      "sha256": "960c386aa1cb83f85b90035d667b7d39e535a91fe61d80ee575128f703d5e82b",
-      "size": 1702
+      "download": "editors/community.mario-kart-7-1.1.2.zip",
+      "sha256": "4ee4823f375a7b3389ce771b28041cf7052870f1c585491eb4a119b406e4c6b6",
+      "size": 1876
     },
     {
       "id": "community.oot-switch2",
@@ -408,10 +430,32 @@
       "size": 5595
     },
     {
+      "id": "community.smash-bros-ultimate",
+      "name": "Super Smash Bros. Ultimate Editor",
+      "description": "Gold, Spirit Points, snacks, tickets, hammers and Spirit Board items.",
+      "version": "1.0.2",
+      "api_version": 1,
+      "authors": [
+        "Marc Robledo (original editor)",
+        "SaveTinker port"
+      ],
+      "source": "https://github.com/marcrobledo/savegame-editors/tree/master/smash-bros-ultimate",
+      "games": [
+        {
+          "platform": "switch",
+          "title_id": "01006A800016E000",
+          "name": "Super Smash Bros. Ultimate"
+        }
+      ],
+      "download": "editors/community.smash-bros-ultimate-1.0.2.zip",
+      "sha256": "86af51f1208b3322024c5c0f7f9f696b2e8c43cd810253bb723538bb1f3ee9a2",
+      "size": 1645
+    },
+    {
       "id": "community.super-kirby-clash",
       "name": "Super Kirby Clash Editor",
       "description": "Gem apples, fragments and heroic mission unlocks.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -425,9 +469,59 @@
           "name": "Super Kirby Clash"
         }
       ],
-      "download": "editors/community.super-kirby-clash-1.0.0.zip",
-      "sha256": "32e709a73a2c35fbd372c5229868deb10e0e2e01c828a46ef2d18ac5b08c2dbd",
-      "size": 1244
+      "download": "editors/community.super-kirby-clash-1.0.1.zip",
+      "sha256": "9af089c98d6f684f540b3226c1c5bf565ea7cf8243f4e445a22f394f0df55aa7",
+      "size": 1436
+    },
+    {
+      "id": "community.team-kirby-clash-dx",
+      "name": "Team Kirby Clash Deluxe Editor",
+      "description": "Gem apples, crystal shards and profile stats.",
+      "version": "1.0.1",
+      "api_version": 1,
+      "authors": [
+        "Marc Robledo (original editor)",
+        "SaveTinker port"
+      ],
+      "source": "https://github.com/marcrobledo/savegame-editors/tree/master/team-kirby-clash-dx",
+      "games": [
+        {
+          "platform": "3ds",
+          "title_id": "00040000001AB800",
+          "name": "Team Kirby Clash Deluxe (USA)"
+        },
+        {
+          "platform": "3ds",
+          "title_id": "00040000001AB900",
+          "name": "Team Kirby Clash Deluxe (EUR)"
+        }
+      ],
+      "download": "editors/community.team-kirby-clash-dx-1.0.1.zip",
+      "sha256": "af4fe368692d12cf6025cf4dc66930a81b11c8641f59a2ebce87e1beefe82356",
+      "size": 1376
+    },
+    {
+      "id": "community.zelda-botw",
+      "name": "Zelda: Breath of the Wild Editor",
+      "description": "Rupees, mons, hearts, stamina, relics, Korok seeds, boss counters and inventory amounts.",
+      "version": "1.0.3",
+      "api_version": 1,
+      "authors": [
+        "Marc Robledo (original editor)",
+        "MrCheeze (item names)",
+        "SaveTinker port"
+      ],
+      "source": "https://github.com/marcrobledo/savegame-editors/tree/master/zelda-botw",
+      "games": [
+        {
+          "platform": "switch",
+          "title_id": "01007EF00011E000",
+          "name": "The Legend of Zelda: Breath of the Wild"
+        }
+      ],
+      "download": "editors/community.zelda-botw-1.0.3.zip",
+      "sha256": "1bee35d2a9ae5c1adeb511d780b7f7262298b08492aed3db11aaf049213a842c",
+      "size": 13004
     }
   ],
   "libraries": [

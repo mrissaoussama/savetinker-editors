@@ -33,6 +33,16 @@ local function saveFile(save, ui)
     return save:file(save:has(name) and name or names[1])
 end
 
+-- The app runs build even when detect fails, after showing its warning; show what was found instead of fields.
+local function unsupported(ui, save, expected)
+    ui:page("Save", function(page)
+        page:warning("This save is not in the format this editor knows (" .. expected .. ").")
+        for _, name in ipairs(save:files()) do
+            page:label{ label = name, value = save:file(name):size() .. " bytes" }
+        end
+    end)
+end
+
 function detect(save)
     return #slots(save) > 0, "Expected a 66296 byte save (0x.sav)."
 end
@@ -89,6 +99,7 @@ end
 
 function build(ui, save)
     local file = saveFile(save, ui)
+    if not file then return unsupported(ui, save, "a 66296 byte save") end
 
     ui:page("Hearts", function(page)
         page:int{ label = "Hearts", bind = file:field(HEARTS, "u32"), max = 9999999, step = 1000,
