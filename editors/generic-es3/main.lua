@@ -5,17 +5,16 @@ local tree = require("jsontree.tree")
 local MAX_SIZE = 8 * 1024 * 1024
 local DEFAULT_PASSWORD = "password"
 
--- Decoded text per file, keyed by the raw bytes and password, so a file is decoded once per change.
+-- Decoded text per file, reused until the file's revision or the password changes.
 local cache = {}
 
 local function open(file, password)
-    local raw = file:content()
-    local key = file:name()
+    local key, revision = file:name(), file:revision()
     local hit = cache[key]
-    if hit and hit.raw == raw and hit.password == password then return hit.info, hit.reason end
-    local info, reason = es3.open(raw, password)
+    if hit and hit.revision == revision and hit.password == password then return hit.info, hit.reason end
+    local info, reason = es3.open(file:content(), password)
     if info and not tree.scan.parse(info.text) then info, reason = nil, "not an Easy Save 3 file" end
-    cache[key] = { raw = raw, password = password, info = info, reason = reason }
+    cache[key] = { revision = revision, password = password, info = info, reason = reason }
     return info, reason
 end
 
@@ -40,11 +39,13 @@ function detect(save)
     return true
 end
 
+-- One document per file, for the last password only: each typed password would otherwise add one.
 local docs = {}
 local function document(file, password)
-    local key = file:name() .. "\0" .. password
-    if docs[key] then return docs[key] end
-    docs[key] = tree.document({
+    local key = file:name()
+    local hit = docs[key]
+    if hit and hit.password == password then return hit.doc end
+    local doc = tree.document({
         text = function()
             local info = open(file, password)
             return info and info.text or ""
@@ -55,7 +56,8 @@ local function document(file, password)
             file:setContent(es3.encode(text, info.encrypted and password or nil, { gzip = info.gzip }))
         end,
     })
-    return docs[key]
+    docs[key] = { password = password, doc = doc }
+    return doc
 end
 
 function build(ui, save)

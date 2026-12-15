@@ -2,7 +2,7 @@
   "id": "community.rpg-maker",
   "name": "RPG Maker MV/MZ Save Editor",
   "description": "Gold, items, party, switches and variables in RPG Maker MV/MZ saves. Names come from the game's data folder.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "api_version": 1,
   "authors": [
     "SaveTinker"

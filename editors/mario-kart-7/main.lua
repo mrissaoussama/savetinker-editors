@@ -56,9 +56,10 @@ function build(ui, save)
     end)
 
     ui:page("Online", function(page)
-        page:int{ label = "Wins", bind = file:field(offsets.wins, "u16"), max = 99999 }
-        page:int{ label = "Losses", bind = file:field(offsets.losses, "u16"), max = 99999 }
-        page:int{ label = "VR points", bind = file:field(offsets.vr, "u16"), max = 99999, step = 100 }
+        -- u16 fields: the widget limits them to 0-65535.
+        page:int{ label = "Wins", bind = file:field(offsets.wins, "u16") }
+        page:int{ label = "Losses", bind = file:field(offsets.losses, "u16") }
+        page:int{ label = "VR points", bind = file:field(offsets.vr, "u16"), step = 100 }
     end)
 
     ui:page("Unlocks", function(page)

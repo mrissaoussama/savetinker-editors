@@ -35,3 +35,13 @@ tree view).
   (MIT, `LICENSE-savegame-editors`).
 - Final Fantasy Tactics: port of sam-derby's [Ivalice Companion](https://github.com/sam-derby/Ivalice-Companion)
   (GPL-3.0). See its `NOTICE.md`.
+
+## Packing
+
+```sh
+savetinker-cli validate editors/*
+savetinker-cli pack editors repo
+```
+
+Bump `version` in an editor's `manifest.json` before packing a change. `pack` keeps old zips; delete the files in
+`repo/editors/` that `repo/repo.json` no longer lists.

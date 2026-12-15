@@ -2,7 +2,7 @@
   "id": "community.oot-switch2",
   "name": "Ocarina of Time Editor",
   "description": "Player, items, songs, dungeons, story, chests, Gold Skulltulas, spawn point and flags. Also browses dialogue and enemy data from the game.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "api_version": 1,
   "authors": [
     "oussama"

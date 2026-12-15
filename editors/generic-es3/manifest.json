@@ -2,7 +2,7 @@
   "id": "community.generic-es3",
   "name": "Easy Save 3 Editor",
   "description": "Unity Easy Save 3 saves (.es3): plain, compressed or encrypted.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "api_version": 1,
   "authors": [
     "SaveTinker"

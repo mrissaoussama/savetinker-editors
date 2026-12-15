@@ -8,7 +8,7 @@ function detect(save)
     for _, name in ipairs(save:files()) do
         if name:match("progress%.sav$") and save:file(name):u32(0) == gamedata.MAGIC then return true end
     end
-    return false
+    return false, "No progress.sav with the Ocarina of Time header."
 end
 
 local function slots(save)
@@ -235,6 +235,7 @@ local function spawnPoint(page, progress)
     if chosen then
         page:label{ label = "Position", value = string.format("%.1f, %.1f, %.1f", chosen.pos[1], chosen.pos[2], chosen.pos[3]) }
         page:button{ label = "Start here", run = function()
+            -- Yaw in degrees turned 180, in [-180, 180). Kept from the original; not checked against the game.
             local degrees = (math.deg(chosen.yaw) + 360) % 360 - 180
             progress:set("Sequence_CurrentBanc", map:get())
             progress:set("PlayerStatus.SavePos", chosen.pos)

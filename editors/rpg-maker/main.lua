@@ -27,18 +27,18 @@ local function saveFiles(save)
     return found
 end
 
--- Decoding is cached by file content: the screen is rebuilt after every change.
+-- Decoding is cached per file revision: the screen is rebuilt after every change.
 local cache = {}
 
 local function load(file, name)
-    local raw = file:content()
+    local revision = file:revision()
     local hit = cache[name]
-    if hit and hit.raw == raw then return hit end
-    local text, format = codec.decode(name, raw)
+    if hit and hit.revision == revision then return hit end
+    local text, format = codec.decode(name, file:content())
     if not text then return nil, format end
     local tree, reason = scan.parse(text)
     if not tree then return nil, reason end
-    hit = { raw = raw, text = text, format = format, tree = tree }
+    hit = { revision = revision, text = text, format = format, tree = tree }
     cache[name] = hit
     return hit
 end
@@ -144,7 +144,8 @@ local function inventory(page, ctx, title, key, labels, kindName)
             local id = tonumber(entry.key)
             owned[entry.key] = true
             section:int{ label = labels[id] or (kindName .. " " .. entry.key), key = key .. "/" .. entry.key,
-                         bind = bind(ctx.file, ctx.name, join(path, entry.key), 0), min = 0, max = 9999 }
+                         bind = bind(ctx.file, ctx.name, join(path, entry.key), 0), min = 0, max = 9999,
+                         help = "The game caps counts at 99 unless a plugin raises the limit." }
         end
         local options = {}
         for id, label in pairs(labels) do
@@ -199,7 +200,7 @@ local function flagList(page, ctx, key, labels, kindName, widget)
     local container, containerPath = child(ctx.root, {}, key)
     local list, path = child(container, containerPath, "_data")
     if not list or list.kind ~= "array" then
-        page:note("No " .. kindName:lower() .. "es in this save.")
+        page:note("No " .. key .. " in this save.")
         return
     end
     local showAll = ctx.state(key .. "-all", not next(labels))
