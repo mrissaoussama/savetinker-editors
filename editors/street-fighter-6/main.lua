@@ -92,14 +92,6 @@ end
 
 local INT_FORMAT = { u8 = "<I1", s8 = "<i1", u16 = "<I2", s16 = "<i2", u32 = "<I4", s32 = "<i4", u64 = "<I8", s64 = "<i8" }
 
-local function addValue(file, f, value)
-    local ft = dsss.scalarType(f.mt, f.ms)
-    local fmt = INT_FORMAT[ft]
-    editArray(file, f.at, function(node)
-        node.items[#node.items + 1] = { t = node.mt, size = node.ms, newRaw = string.pack(fmt, value) }
-    end)
-end
-
 local function setValues(file, f, values)
     local fmt = INT_FORMAT[dsss.scalarType(f.mt, f.ms)]
     editArray(file, f.at, function(node)
@@ -116,19 +108,18 @@ local function addValues(file, f, values)
     for _, v in ipairs(arrayValues(file, f)) do have[v] = true end
     local added = 0
     editArray(file, f.at, function(node)
+        local items = {}
+        for i, item in ipairs(node.items) do items[i] = item end
         for _, v in ipairs(values) do
             if not have[v] then
                 have[v] = true
                 added = added + 1
-                node.items[#node.items + 1] = { t = node.mt, size = node.ms, newRaw = string.pack(fmt, v) }
+                items[#items + 1] = { t = node.mt, size = node.ms, newRaw = string.pack(fmt, v) }
             end
         end
+        node.items = items
     end)
     return added
-end
-
-local function removeValue(file, f, index)
-    editArray(file, f.at, function(node) table.remove(node.items, index) end)
 end
 
 local function isIntArray(f)
@@ -143,30 +134,12 @@ local INT_RANGE = {
 
 -- `spec.find` looks the array up again, because other edits move it. `spec.options` names known ids.
 local function intListEditor(page, file, f, keyBase, spec)
-    if page.list then
-        local range = INT_RANGE[dsss.scalarType(f.mt, f.ms)] or {}
-        local function array() return assert(spec.find(), "this list moved; reopen the page") end
-        page:list{ label = spec.label or "Values", key = keyBase .. "/list", unique = spec.unique,
-            options = spec.options and st.map(spec.options), custom = true, min = range[1], max = range[2],
-            bind = st.bind(function() return arrayValues(file, array()) end,
-                function(values) setValues(file, array(), values) end) }
-        return
-    end
-    -- SaveTinker 0.5.1 and older: rows with a remove action, and an add box.
-    local labels = spec.options
-    local values = arrayValues(file, f)
-    if #values == 0 then page:note("Empty.") end
-    for i, v in ipairs(values) do
-        local label = labels and labels[v] and (v .. "  " .. labels[v]) or tostring(v)
-        page:label{ label = "[" .. (i - 1) .. "]", value = label, key = keyBase .. "/v" .. i,
-            actions = { { label = "Remove", run = function() removeValue(file, f, i) end } } }
-    end
-    local new = page:state(keyBase .. "/new", 0)
-    page:int{ label = "New value", bind = new, key = keyBase .. "/newv" }
-    page:button{ label = "Add value", key = keyBase .. "/add", run = function()
-        for _, v in ipairs(values) do if v == new:get() then error("already in the list") end end
-        addValue(file, f, new:get())
-    end }
+    local range = INT_RANGE[dsss.scalarType(f.mt, f.ms)] or {}
+    local function array() return assert(spec.find(), "this list moved; reopen the page") end
+    page:list{ label = spec.label or "Values", key = keyBase .. "/list", unique = spec.unique,
+        options = spec.options and st.map(spec.options), custom = true, min = range[1], max = range[2],
+        bind = st.bind(function() return arrayValues(file, array()) end,
+            function(values) setValues(file, array(), values) end) }
 end
 
 local function scalarBind(file, voff, t, size)

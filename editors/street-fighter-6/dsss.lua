@@ -107,6 +107,18 @@ end
   root: {roots = { {name = hash, class = node}, ... }, size = file size}
 ]]
 
+-- Items of a value array, made when read: one table per value takes about 20 MB for a whole save.
+local function valueItems(t, size, first, count)
+    return setmetatable({}, {
+        __len = function() return count end,
+        __index = function(_, i)
+            if math.type(i) ~= "integer" or i < 1 or i > count then return nil end
+            return { t = t, size = size, voff = first + (i - 1) * size }
+        end,
+        __newindex = function() error("value arrays are read-only, replace items instead", 2) end,
+    })
+end
+
 function M.parse(data)
     if #data < 16 or data:sub(1, 4) ~= "DSSS" then return nil, "not a DSSS save" end
     local version, flags = string.unpack("<I4I4", data, 5)
@@ -164,6 +176,13 @@ function M.parse(data)
                     for i = 1, f.count do f.hashes[i] = u32() end
                 end
                 for i = 1, f.count do f.items[i] = readClass() end
+            elseif f.mt ~= T.STRING and f.count > 0 and f.ms > 0 and f.ms & (f.ms - 1) == 0 then
+                p = align(p, f.ms)
+                check(f.count * f.ms)
+                f.first = p
+                f.items = valueItems(f.mt, f.ms, p, f.count)
+                f.block = f.items
+                p = p + f.count * f.ms
             else
                 for i = 1, f.count do
                     if f.mt == T.STRING then
@@ -258,6 +277,9 @@ function M.encode(root, data)
                     for i = 1, #f.items do put(string.pack("<I4", f.hashes[i] or f.items[i].type)) end
                 end
                 for _, c in ipairs(f.items) do writeClass(c) end
+            elseif f.block and f.items == f.block then
+                pad(f.ms)
+                put(data:sub(f.first + 1, f.first + f.count * f.ms))
             else
                 for _, item in ipairs(f.items) do
                     if f.mt == T.STRING then

@@ -50,5 +50,5 @@ savetinker-cli validate editors/*
 savetinker-cli pack editors repo
 ```
 
-Bump `version` in an editor's `manifest.json` before packing a change. `pack` keeps old zips; delete the files in
+Bump `version` in an editor's `manifest.json` before packing a change. `pack` keeps old zips. Delete the files in
 `repo/editors/` that `repo/repo.json` no longer lists.

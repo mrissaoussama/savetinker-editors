@@ -2,7 +2,7 @@
   "id": "community.street-fighter-6",
   "name": "Street Fighter 6 Editor",
   "description": "Fighter name, unlock lists, World Tour money, items, masters, styles and avatar, plus a browser for every field in the game, replay and training data.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "api_version": 1,
   "authors": ["oussama"],
   "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/street-fighter-6",

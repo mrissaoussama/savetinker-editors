@@ -477,7 +477,7 @@
       "id": "community.street-fighter-6",
       "name": "Street Fighter 6 Editor",
       "description": "Fighter name, unlock lists, World Tour money, items, masters, styles and avatar, plus a browser for every field in the game, replay and training data.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "api_version": 1,
       "authors": [
         "oussama"
@@ -490,9 +490,9 @@
           "name": "Street Fighter 6"
         }
       ],
-      "download": "editors/community.street-fighter-6-0.3.0.zip",
-      "sha256": "37b025a24ea97633208e12f4ebb12b5908d02b805a6c7e3ca6907ffded32dfb6",
-      "size": 70888
+      "download": "editors/community.street-fighter-6-0.3.1.zip",
+      "sha256": "21f70cef667b29260dfbc3fee598b4ff07bd368b2f43c5aa534bee55a9d22f44",
+      "size": 70945
     },
     {
       "id": "community.super-kirby-clash",
