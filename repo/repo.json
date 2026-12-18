@@ -36,7 +36,7 @@
       "id": "community.fft-ivalice-chronicles",
       "name": "Final Fantasy Tactics: The Ivalice Chronicles Editor",
       "description": "Gil, story, inventory, achievements and each unit's stats, jobs, equipment and abilities. Steam and Switch.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "api_version": 1,
       "authors": [
         "sam-derby (Ivalice Companion)",
@@ -57,9 +57,9 @@
           "name": "FINAL FANTASY TACTICS - The Ivalice Chronicles"
         }
       ],
-      "download": "editors/community.fft-ivalice-chronicles-1.1.1.zip",
-      "sha256": "af3fcf32cc47678fe3bdda870231b6ec8245c4b28d15c86ac7cbf5f4211045ae",
-      "size": 32586
+      "download": "editors/community.fft-ivalice-chronicles-1.1.2.zip",
+      "sha256": "5414699b80ab0f2a81299a062c709d8718f3e8f4fed7f9dcbc7127228aece32a",
+      "size": 44824
     },
     {
       "id": "community.generic-binaryformatter",
@@ -278,7 +278,7 @@
       "id": "community.hyrule-warriors-age-of-calamity",
       "name": "Hyrule Warriors: Age of Calamity Editor",
       "description": "Rupees, materials and character levels.",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -292,15 +292,15 @@
           "name": "Hyrule Warriors: Age of Calamity"
         }
       ],
-      "download": "editors/community.hyrule-warriors-age-of-calamity-1.1.2.zip",
-      "sha256": "5211d225a99f3230e160fa3201c72b5c5c97e50ed7480d2db0ed0849156fc2b4",
-      "size": 4290
+      "download": "editors/community.hyrule-warriors-age-of-calamity-1.1.3.zip",
+      "sha256": "8bfeddf203a473dc75c7e3b4abaac68ca6a485dbd133e2cdd4e914409f514b85",
+      "size": 5184
     },
     {
       "id": "community.kid-icarus-uprising",
       "name": "Kid Icarus: Uprising Editor",
       "description": "Hearts, hearts offered to the goddesses, every gameplay stat, and the stars and modifiers of each weapon.",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -319,15 +319,15 @@
           "name": "Kid Icarus: Uprising (EUR)"
         }
       ],
-      "download": "editors/community.kid-icarus-uprising-1.1.2.zip",
-      "sha256": "f4a13a987f8839d4ae82c6697b0b91bb285007ebabf9fddcee47696d1da1f11f",
-      "size": 6052
+      "download": "editors/community.kid-icarus-uprising-1.1.3.zip",
+      "sha256": "c264d57caf240e7bf1cbb6a5f605403f78a6dd2f4f19401d09048efeb265f7a5",
+      "size": 6946
     },
     {
       "id": "community.kirbys-blowout-blast",
       "name": "Kirby's Blowout Blast Editor",
       "description": "Unlocks the amiibo statues and puzzles.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -341,15 +341,15 @@
           "name": "Kirby's Blowout Blast"
         }
       ],
-      "download": "editors/community.kirbys-blowout-blast-1.0.1.zip",
-      "sha256": "f8a6a75713c73d3422e84a3726feee2bb0bd709b915218ab718ed5c0180185e6",
-      "size": 1168
+      "download": "editors/community.kirbys-blowout-blast-1.0.2.zip",
+      "sha256": "ea75ebac554c605ab69eb5fc333e72a377ebdcc3c61b51c697d84dcef6914af4",
+      "size": 2062
     },
     {
       "id": "community.mario-kart-7",
       "name": "Mario Kart 7 Editor",
       "description": "Coins, StreetPass and online stats, player name, and unlocks for cups, characters and kart parts.",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -378,9 +378,9 @@
           "name": "Mario Kart 7 (KOR)"
         }
       ],
-      "download": "editors/community.mario-kart-7-1.1.2.zip",
-      "sha256": "4ee4823f375a7b3389ce771b28041cf7052870f1c585491eb4a119b406e4c6b6",
-      "size": 1876
+      "download": "editors/community.mario-kart-7-1.1.3.zip",
+      "sha256": "ff95b87962ee65dc93724ce89ac6906af4026998473f0e6084563310977d31b9",
+      "size": 2768
     },
     {
       "id": "community.oot-switch2",
@@ -455,7 +455,7 @@
       "id": "community.smash-bros-ultimate",
       "name": "Super Smash Bros. Ultimate Editor",
       "description": "Gold, Spirit Points, snacks, tickets, hammers and Spirit Board items.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -469,9 +469,9 @@
           "name": "Super Smash Bros. Ultimate"
         }
       ],
-      "download": "editors/community.smash-bros-ultimate-1.0.2.zip",
-      "sha256": "86af51f1208b3322024c5c0f7f9f696b2e8c43cd810253bb723538bb1f3ee9a2",
-      "size": 1645
+      "download": "editors/community.smash-bros-ultimate-1.0.3.zip",
+      "sha256": "88df8d440662e977815d33cddd8a42cdfaafcddf3bc8bcd3ba784e0e8798846e",
+      "size": 2538
     },
     {
       "id": "community.street-fighter-6",
@@ -498,7 +498,7 @@
       "id": "community.super-kirby-clash",
       "name": "Super Kirby Clash Editor",
       "description": "Gem apples, fragments and heroic mission unlocks.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -512,15 +512,15 @@
           "name": "Super Kirby Clash"
         }
       ],
-      "download": "editors/community.super-kirby-clash-1.0.1.zip",
-      "sha256": "9af089c98d6f684f540b3226c1c5bf565ea7cf8243f4e445a22f394f0df55aa7",
-      "size": 1436
+      "download": "editors/community.super-kirby-clash-1.0.2.zip",
+      "sha256": "99cea235796b9779abe862ea3afcdae9dfff3bdf8a865517c848c91254c47037",
+      "size": 2330
     },
     {
       "id": "community.team-kirby-clash-dx",
       "name": "Team Kirby Clash Deluxe Editor",
       "description": "Gem apples, crystal shards and profile stats.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -539,15 +539,15 @@
           "name": "Team Kirby Clash Deluxe (EUR)"
         }
       ],
-      "download": "editors/community.team-kirby-clash-dx-1.0.1.zip",
-      "sha256": "af4fe368692d12cf6025cf4dc66930a81b11c8641f59a2ebce87e1beefe82356",
-      "size": 1376
+      "download": "editors/community.team-kirby-clash-dx-1.0.2.zip",
+      "sha256": "d02ef9819477f7ea64378da3aae3b32dd5c0b6df274eaaa22e4adf5ed067b0e0",
+      "size": 2270
     },
     {
       "id": "community.zelda-botw",
       "name": "Zelda: Breath of the Wild Editor",
       "description": "Rupees, mons, hearts, stamina, relics, Korok seeds, boss counters and inventory amounts.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "api_version": 1,
       "authors": [
         "Marc Robledo (original editor)",
@@ -562,9 +562,9 @@
           "name": "The Legend of Zelda: Breath of the Wild"
         }
       ],
-      "download": "editors/community.zelda-botw-1.0.3.zip",
-      "sha256": "1bee35d2a9ae5c1adeb511d780b7f7262298b08492aed3db11aaf049213a842c",
-      "size": 13004
+      "download": "editors/community.zelda-botw-1.0.4.zip",
+      "sha256": "30716cc5d9da8abc4befae62409712da36a5a8426866de6eb544cd6bbbef5436",
+      "size": 13897
     }
   ],
   "libraries": [

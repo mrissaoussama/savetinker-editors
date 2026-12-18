@@ -2,7 +2,7 @@
   "id": "community.mario-kart-7",
   "name": "Mario Kart 7 Editor",
   "description": "Coins, StreetPass and online stats, player name, and unlocks for cups, characters and kart parts.",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "api_version": 1,
   "authors": [
     "Marc Robledo (original editor)",

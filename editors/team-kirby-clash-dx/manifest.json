@@ -2,7 +2,7 @@
   "id": "community.team-kirby-clash-dx",
   "name": "Team Kirby Clash Deluxe Editor",
   "description": "Gem apples, crystal shards and profile stats.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "api_version": 1,
   "authors": ["Marc Robledo (original editor)", "SaveTinker port"],
   "source": "https://github.com/marcrobledo/savegame-editors/tree/master/team-kirby-clash-dx",

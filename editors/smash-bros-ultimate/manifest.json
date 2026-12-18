@@ -2,7 +2,7 @@
   "id": "community.smash-bros-ultimate",
   "name": "Super Smash Bros. Ultimate Editor",
   "description": "Gold, Spirit Points, snacks, tickets, hammers and Spirit Board items.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "api_version": 1,
   "authors": ["Marc Robledo (original editor)", "SaveTinker port"],
   "source": "https://github.com/marcrobledo/savegame-editors/tree/master/smash-bros-ultimate",
