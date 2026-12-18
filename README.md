@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/mrissaoussama/savetinker-editors/main/repo/rep
 | Hyrule Warriors: Age of Calamity | Switch, Switch 2 |
 | The Legend of Zelda: Ocarina of Time | Switch 2 |
 | Street Fighter 6 | Switch 2 |
-| Final Fantasy VII Rebirth | Switch 2 (demo) |
+| Final Fantasy VII Rebirth (demo) | Switch 2 |
 | Final Fantasy Tactics: The Ivalice Chronicles | Switch, Switch 2, PC (Steam) |
 | JSON | JSON saves |
 | Unreal | Unreal Engine 4 and 5 saves |
