@@ -21,14 +21,84 @@ local function slots(save)
     return list
 end
 
-local function hearts(value) return string.format("%g hearts", value / 16) end
+-- Life is stored in quarter hearts.
+local function hearts(value) return string.format("%g hearts", value / 4) end
+
+-- "InsideGanonCastle" -> "Inside Ganon Castle"
+local function spaced(name) return (name:gsub("(%l)(%u)", "%1 %2"):gsub("_", " ")) end
+
+-- caption.sav holds what the game's save menu shows for a slot.
+local captions = {}
+local function captionInfo(save, slot)
+    local path = slot .. "/caption.sav"
+    if not save:has(path) then return nil end
+    local revision = save:file(path):revision()
+    local info = captions[path]
+    if info and info.revision == revision then return info end
+    info = { revision = revision }
+    captions[path] = info
+    local data = gamedata.open(save, path)
+    if not data then return info end
+    local function get(name) return data:get("CaptionData." .. name) end
+    if (get("Date.Year") or 0) > 0 then
+        info.date = string.format("%04d-%02d-%02d %02d:%02d", get("Date.Year"), get("Date.Month") or 0, get("Date.Day") or 0,
+            get("Date.Hour") or 0, get("Date.Minute") or 0)
+        info.order = string.format("%s:%02d", info.date, get("Date.Second") or 0)
+    end
+    info.auto, info.clear = get("IsAutoSave"), get("IsClear")
+    local place = get("LocationName")
+    if place and place ~= "" then info.place = spaced(place) end
+    if get("MaxLife") then info.life = string.format("%g / %g", (get("Life") or 0) / 4, get("MaxLife") / 4) end
+    info.rupees, info.tokens = get("CurrentRupee"), get("GoldToken")
+    local counts = { Stone = { 0, 0 }, Medal = { 0, 0 }, Melody = { 0, 0 } }
+    for _, item in ipairs(data:find("^CaptionData%.Item%.Item_")) do
+        local count = counts[item.name:match("Item_(%a+)_")]
+        if count then
+            count[2] = count[2] + 1
+            if data:get(item.entry) then count[1] = count[1] + 1 end
+        end
+    end
+    for kind, count in pairs(counts) do if count[2] > 0 then info[kind] = string.format("%d / %d", count[1], count[2]) end end
+    info.picture = data:binary("CaptionData.ScreenShot")
+    return info
+end
+
+local function slotLabel(save, slot)
+    local info = captionInfo(save, slot) or {}
+    local parts = { "Slot " .. tonumber(slot:match("%d+")) }
+    if info.auto ~= nil then parts[#parts + 1] = info.auto and "Autosave" or "Manual" end
+    if info.place then parts[#parts + 1] = info.place end
+    if info.date then parts[#parts + 1] = info.date end
+    return table.concat(parts, "  \xC2\xB7  ")
+end
+
+local function slotCard(ui, save, slot)
+    local info = captionInfo(save, slot)
+    if not info then return end
+    if info.picture then ui:image{ data = info.picture, key = "slot-picture" } end
+    for _, row in ipairs({
+        { "Saved", info.date },
+        { "Type", info.auto ~= nil and (info.auto and "Autosave" or "Manual save") or nil },
+        { "Place", info.place },
+        { "Hearts", info.life },
+        { "Rupees", info.rupees },
+        { "Gold Skulltula tokens", info.tokens },
+        { "Spiritual Stones", info.Stone },
+        { "Medallions", info.Medal },
+        { "Songs", info.Melody },
+        { "Game cleared", info.clear and "Yes" or nil },
+    }) do
+        if row[2] ~= nil then ui:label{ label = row[1], value = tostring(row[2]), key = "card-" .. row[1] } end
+    end
+end
 
 local function overview(page, progress, caption)
     if caption then
         page:section("Slot card (caption.sav)", function(card)
-            for _, field in ipairs({ "LocationName", "Date", "IsAutoSave", "IsClear", "GoldToken" }) do
-                local entry = caption:entry("CaptionData." .. field)
-                if entry then caption:widget(card, entry, { label = field }) end
+            for _, field in ipairs({ { "LocationName", "Place" }, { "IsAutoSave", "Autosave" }, { "IsClear", "Game cleared" },
+                { "GoldToken", "Gold Skulltula tokens" } }) do
+                local entry = caption:entry("CaptionData." .. field[1])
+                if entry then caption:widget(card, entry, { label = field[2] }) end
             end
             card:note("Shown in the game's save menu. Separate file: editing progress does not update it.")
         end)
@@ -38,20 +108,20 @@ local function overview(page, progress, caption)
     page:section("Health and magic", function(section)
         if maxLife then
             progress:widget(section, maxLife, {
-                label = "Max life", min = 16, max = 320, step = 16, help = hearts(progress:get(maxLife)),
-                actions = { { label = "20 hearts", run = function() progress:set("PlayerStatus.MaxLife", 320) end } },
+                label = "Max life", min = 4, max = 80, step = 4, help = hearts(progress:get(maxLife)),
+                actions = { { label = "20 hearts", run = function() progress:set("PlayerStatus.MaxLife", 80) end } },
             })
         end
         if life then
             progress:widget(section, life, {
-                label = "Life", min = 0, max = maxLife and progress:get(maxLife) or 320, step = 4,
+                label = "Life", min = 0, max = maxLife and progress:get(maxLife) or 80, step = 1,
                 help = hearts(progress:get(life)),
                 actions = { { label = "Refill", run = function() progress:set("PlayerStatus.Life", progress:get(maxLife)) end } },
             })
         end
         for _, item in ipairs({ { "PlayerStatus.MPMax", "Max magic" }, { "PlayerStatus.MP", "Magic" } }) do
             local entry = progress:entry(item[1])
-            if entry then progress:widget(section, entry, { label = item[2], min = 0, max = 96, step = 48 }) end
+            if entry then progress:widget(section, entry, { label = item[2], min = 0, max = 240, step = 10 }) end
         end
     end)
 
@@ -176,18 +246,27 @@ local function byScene(page, progress, pattern, prefix, onLabel)
     end
 end
 
+-- The same for every save.
+local skulltulaScenes, skulltulaOrder
 local function skulltulas(page, progress)
     if not progress:actorKeyEntry() then return page:note("This save has no actor key list.") end
-    local scenes, order, total, defeated = {}, {}, 0, 0
-    for _, key in ipairs(db.actorKeys("Skulltula_Gold")) do
-        local scene = key.label:match("@ ([%w_]-)_[SD][ty][an][ta][im]") or key.label:match("@ (%S+)") or "?"
-        if not scenes[scene] then scenes[scene] = {}; order[#order + 1] = scene end
-        key.on = progress:hasActorKey(key.key)
-        table.insert(scenes[scene], key)
-        total = total + 1
-        if key.on then defeated = defeated + 1 end
+    if not skulltulaScenes then
+        skulltulaScenes, skulltulaOrder = {}, {}
+        for _, key in ipairs(db.actorKeys("Skulltula_Gold")) do
+            local scene = key.label:match("@ ([%w_]-)_[SD][ty][an][ta][im]") or key.label:match("@ (%S+)") or "?"
+            if not skulltulaScenes[scene] then skulltulaScenes[scene] = {}; skulltulaOrder[#skulltulaOrder + 1] = scene end
+            table.insert(skulltulaScenes[scene], key)
+        end
+        table.sort(skulltulaOrder)
     end
-    table.sort(order)
+    local scenes, order, total, defeated = skulltulaScenes, skulltulaOrder, 0, 0
+    for _, scene in ipairs(order) do
+        for _, key in ipairs(scenes[scene]) do
+            key.on = progress:hasActorKey(key.key)
+            total = total + 1
+            if key.on then defeated = defeated + 1 end
+        end
+    end
     page:label{ label = "Defeated", value = string.format("%d / %d", defeated, total) }
     page:note("Each Gold Skulltula is stored as a key at the end of the file. Changing them resizes progress.sav.")
     for _, scene in ipairs(order) do
@@ -263,22 +342,27 @@ local function allFlags(page, file, stateKey)
 
     local words = {}
     for word in query:get():lower():gmatch("%S+") do words[#words + 1] = word end
-    local matches = {}
-    for _, hash in ipairs(file.order) do
-        local name = db.name(hash)
-        local lower = name:lower()
-        local ok = not named:get() or db.known(hash)
-        for _, word in ipairs(words) do
-            if ok and not lower:find(word, 1, true) then ok = false end
+    local matches = file:find("")
+    local wantNamed, wantSet = named:get(), onlySet:get()
+    if #words > 0 or wantNamed or wantSet then
+        local all = matches
+        matches = {}
+        for _, flag in ipairs(all) do
+            local ok = not wantNamed or db.known(flag.entry.hash)
+            if ok and #words > 0 then
+                flag.lower = flag.lower or flag.name:lower()
+                for _, word in ipairs(words) do
+                    if not flag.lower:find(word, 1, true) then ok = false break end
+                end
+            end
+            if ok and (not wantSet or file:isSet(flag.entry)) then matches[#matches + 1] = flag end
         end
-        if ok and (not onlySet:get() or file:isSet(file.entries[hash])) then matches[#matches + 1] = { name = name, hash = hash } end
     end
-    table.sort(matches, function(a, b) return a.name < b.name end)
 
     local first = offset:get() * PAGE_SIZE + 1
     local last = math.min(#matches, first + PAGE_SIZE - 1)
     page:label{ label = "Matches", value = #matches == 0 and "0" or string.format("%d-%d / %d", first, last, #matches) }
-    for i = first, last do file:widget(page, file.entries[matches[i].hash]) end
+    for i = first, last do file:widget(page, matches[i].entry) end
     if offset:get() > 0 then page:button{ label = "Previous page", run = function() offset:set(offset:get() - 1) end } end
     if last < #matches then page:button{ label = "Next page", run = function() offset:set(offset:get() + 1) end } end
 end
@@ -379,14 +463,21 @@ end
 function build(ui, save)
     local list = slots(save)
     if #list == 0 then return ui:warning("No slot_NN/progress.sav found in this save.") end
+    -- Newest save first.
+    table.sort(list, function(a, b)
+        local x, y = (captionInfo(save, a) or {}).order or "", (captionInfo(save, b) or {}).order or ""
+        if x ~= y then return x > y end
+        return a < b
+    end)
     local slot = ui:state("slot", list[1])
     local slotOptions = {}
-    for i, name in ipairs(list) do slotOptions[i] = { value = name, label = name } end
+    for i, name in ipairs(list) do slotOptions[i] = { value = name, label = slotLabel(save, name) } end
     ui:dropdown{ label = "Save slot", bind = slot, options = slotOptions }
 
     local progress = gamedata.open(save, slot:get() .. "/progress.sav")
     if not progress then return ui:warning("This slot is not a GameData save.") end
     local caption = gamedata.open(save, slot:get() .. "/caption.sav")
+    slotCard(ui, save, slot:get())
 
     ui:page("Overview", function(page) overview(page, progress, caption) end)
     ui:page("Player", function(page) flagList(page, progress, "^PlayerStatus%.", "PlayerStatus.") end)

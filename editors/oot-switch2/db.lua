@@ -2,6 +2,8 @@
 local M = {}
 
 local loaded
+local enumOptions = {}
+local actorKeys = {}
 
 local function numericKeys(source, convert)
     local out = {}
@@ -46,22 +48,29 @@ function M.actor(hash)
 end
 
 function M.enumOptions(hash)
+    if enumOptions[hash] then return enumOptions[hash] end
     local labels = load().enums[hash]
     if not labels then return nil end
     local options = {}
     for value, label in pairs(labels) do options[#options + 1] = { value = value, label = label } end
     table.sort(options, function(a, b) return a.label < b.label end)
+    enumOptions[hash] = options
     return options
 end
 
 function M.actorKeys(filter)
+    if actorKeys[filter or ""] then return actorKeys[filter or ""] end
     local out = {}
     for key, label in pairs(load().bkeys) do
         if not filter or label:find(filter, 1, true) then
             out[#out + 1] = { key = math.tointeger(tonumber(key:sub(3), 16)), label = label }
         end
     end
-    table.sort(out, function(a, b) return a.label < b.label end)
+    table.sort(out, function(a, b)
+        if a.label ~= b.label then return a.label < b.label end
+        return math.ult(a.key, b.key)
+    end)
+    actorKeys[filter or ""] = out
     return out
 end
 

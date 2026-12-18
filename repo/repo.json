@@ -4,12 +4,34 @@
   "homepage": "https://github.com/mrissaoussama/savetinker-editors",
   "api_version": 1,
   "platforms": [
+    "switch2",
     "pc",
     "switch",
     "*",
     "3ds"
   ],
   "editors": [
+    {
+      "id": "community.ff7-rebirth",
+      "name": "Final Fantasy VII Rebirth Editor",
+      "description": "Gil, party stats, items, accessories and materia. Reads the zlib-packed save and walks its chunk list, so the demo and full game layout both open.",
+      "version": "0.3.2",
+      "api_version": 1,
+      "authors": [
+        "oussama"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/ff7-rebirth",
+      "games": [
+        {
+          "platform": "switch2",
+          "title_id": "040050D0262C2000",
+          "name": "FINAL FANTASY VII REBIRTH DEMO"
+        }
+      ],
+      "download": "editors/community.ff7-rebirth-0.3.2.zip",
+      "sha256": "4ebb708cc5fe8e1b2656d63c2a6da421e1c6103215ef2e2c8cb5b6093ba1f74c",
+      "size": 5139
+    },
     {
       "id": "community.fft-ivalice-chronicles",
       "name": "Final Fantasy Tactics: The Ivalice Chronicles Editor",
@@ -364,7 +386,7 @@
       "id": "community.oot-switch2",
       "name": "Ocarina of Time Editor",
       "description": "Player, items, songs, dungeons, story, chests, Gold Skulltulas, spawn point and flags. Also browses dialogue and enemy data from the game.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "api_version": 1,
       "authors": [
         "oussama"
@@ -372,14 +394,14 @@
       "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/oot-switch2",
       "games": [
         {
-          "platform": "switch",
+          "platform": "switch2",
           "title_id": "0400486024DEC000",
           "name": "The Legend of Zelda: Ocarina of Time"
         }
       ],
-      "download": "editors/community.oot-switch2-0.1.2.zip",
-      "sha256": "69414a87588d96568735fe7245e2cd0cdbe239638aa71304f2ae411e2f72a85e",
-      "size": 365573
+      "download": "editors/community.oot-switch2-0.2.0.zip",
+      "sha256": "270b2b144559b1bc1e4978c309e5baaf3e4f30c51717652cfb6e59cfe23a4309",
+      "size": 367002
     },
     {
       "id": "community.renpy",
@@ -450,6 +472,27 @@
       "download": "editors/community.smash-bros-ultimate-1.0.2.zip",
       "sha256": "86af51f1208b3322024c5c0f7f9f696b2e8c43cd810253bb723538bb1f3ee9a2",
       "size": 1645
+    },
+    {
+      "id": "community.street-fighter-6",
+      "name": "Street Fighter 6 Editor",
+      "description": "Fighter name, unlock lists, World Tour money, items, masters, styles and avatar, plus a browser for every field in the game, replay and training data.",
+      "version": "0.3.0",
+      "api_version": 1,
+      "authors": [
+        "oussama"
+      ],
+      "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/street-fighter-6",
+      "games": [
+        {
+          "platform": "switch2",
+          "title_id": "040078001CCF6000",
+          "name": "Street Fighter 6"
+        }
+      ],
+      "download": "editors/community.street-fighter-6-0.3.0.zip",
+      "sha256": "37b025a24ea97633208e12f4ebb12b5908d02b805a6c7e3ca6907ffded32dfb6",
+      "size": 70888
     },
     {
       "id": "community.super-kirby-clash",

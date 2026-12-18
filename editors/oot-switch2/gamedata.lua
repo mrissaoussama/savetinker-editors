@@ -46,7 +46,7 @@ function M.open(save, path)
             order[#order + 1] = hash
         end
     end
-    local result = setmetatable({ file = file, path = path, dataStart = dataStart, entries = entries, order = order }, Save)
+    local result = setmetatable({ file = file, path = path, dataStart = dataStart, entries = entries, order = order, found = {} }, Save)
     cache[path] = result
     return result
 end
@@ -60,13 +60,16 @@ function Save:pointer(entry)
     return self.file:u32(entry.offset + 4)
 end
 
+-- Cached, do not change the result.
 function Save:find(pattern)
+    if self.found[pattern] then return self.found[pattern] end
     local found = {}
     for _, hash in ipairs(self.order) do
         local name = db.name(hash)
         if name:find(pattern) then found[#found + 1] = { name = name, entry = self.entries[hash] } end
     end
     table.sort(found, function(a, b) return a.name < b.name end)
+    self.found[pattern] = found
     return found
 end
 
@@ -93,6 +96,17 @@ function Save:get(entryOrName)
     if ARRAYS[kind] or kind == "BoolArray" then return string.format("%d values", file:u32(raw)) end
     if kind == "Bool64bitKey" then return string.format("%d keys", #self:actorKeys()) end
     return string.format("%s, %d bytes", kind, file:u32(raw))
+end
+
+-- Content of a Binary value: a u32 size, then the bytes.
+function Save:binary(name)
+    local entry = self:entry(name)
+    if not entry or entry.type ~= "Binary" then return nil end
+    local at = self:pointer(entry)
+    if at + 4 > self.file:size() then return nil end
+    local size = self.file:u32(at)
+    if size == 0 or at + 4 + size > self.file:size() then return nil end
+    return self.file:bytes(at + 4, size)
 end
 
 function Save:isSet(entry)
@@ -127,24 +141,27 @@ function Save:actorKeyEntry()
     end
 end
 
+-- The list, and the same keys as a set. Cached, do not change the results.
 function Save:actorKeys()
+    local revision = self.file:revision()
+    if self.keys and self.keysRevision == revision then return self.keys, self.keySet end
     local entry = self:actorKeyEntry()
-    if not entry then return {} end
-    local keys, at = {}, self:pointer(entry)
+    if not entry then return {}, {} end
+    local keys, set, at = {}, {}, self:pointer(entry)
     while at + 8 <= self.file:size() do
         local key = self.file:u64(at)
         if key == 0 then break end
         keys[#keys + 1] = key
+        set[key] = true
         at = at + 8
     end
-    return keys
+    self.keys, self.keySet, self.keysRevision = keys, set, revision
+    return keys, set
 end
 
 function Save:hasActorKey(key)
-    for _, existing in ipairs(self:actorKeys()) do
-        if existing == key then return true end
-    end
-    return false
+    local _, set = self:actorKeys()
+    return set[key] == true
 end
 
 function Save:setActorKey(key, on)

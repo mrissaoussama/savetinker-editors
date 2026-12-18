@@ -17,6 +17,8 @@ https://raw.githubusercontent.com/mrissaoussama/savetinker-editors/main/repo/rep
 | Super Kirby Clash | Switch, Switch 2 |
 | Hyrule Warriors: Age of Calamity | Switch, Switch 2 |
 | The Legend of Zelda: Ocarina of Time | Switch 2 |
+| Street Fighter 6 | Switch 2 |
+| Final Fantasy VII Rebirth | Switch 2 (demo) |
 | Final Fantasy Tactics: The Ivalice Chronicles | Switch, Switch 2, PC (Steam) |
 | JSON | JSON saves |
 | Unreal | Unreal Engine 4 and 5 saves |
@@ -39,6 +41,7 @@ tree view).
   (MIT, `LICENSE-savegame-editors`).
 - Final Fantasy Tactics: port of sam-derby's [Ivalice Companion](https://github.com/sam-derby/Ivalice-Companion)
   (GPL-3.0). See its `NOTICE.md`.
+- Street Fighter 6: field names from alphazolam's [RE_RSZ](https://github.com/alphazolam/RE_RSZ).
 
 ## Packing
 

@@ -1,0 +1,12 @@
+{
+  "id": "community.ff7-rebirth",
+  "name": "Final Fantasy VII Rebirth Editor",
+  "description": "Gil, party stats, items, accessories and materia. Reads the zlib-packed save and walks its chunk list, so the demo and full game layout both open.",
+  "version": "0.3.2",
+  "api_version": 1,
+  "authors": ["oussama"],
+  "source": "https://github.com/mrissaoussama/savetinker-editors/tree/main/editors/ff7-rebirth",
+  "games": [
+    {"platform": "switch2", "title_id": "040050D0262C2000", "name": "FINAL FANTASY VII REBIRTH DEMO"}
+  ]
+}
