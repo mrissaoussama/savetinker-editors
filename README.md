@@ -43,6 +43,16 @@ tree view).
   (GPL-3.0). See its `NOTICE.md`.
 - Street Fighter 6: field names from alphazolam's [RE_RSZ](https://github.com/alphazolam/RE_RSZ).
 
+## License
+
+| Editors | License |
+|---|---|
+| Final Fantasy Tactics: The Ivalice Chronicles | GPL-3.0 (`LICENSE-GPL-3.0`) |
+| Ports of Marc Robledo's editors | MIT, his copyright (`LICENSE-savegame-editors`) and mine for the port (`LICENSE`) |
+| Everything else | MIT (`LICENSE`) |
+
+Game names and data belong to their owners.
+
 ## Packing
 
 ```sh
