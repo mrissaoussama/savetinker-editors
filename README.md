@@ -6,7 +6,7 @@ Editors for [SaveTinker](https://github.com/mrissaoussama/SaveTinker). Add this 
 https://raw.githubusercontent.com/mrissaoussama/savetinker-editors/main/repo/repo.json
 ```
 
-| Editor | Runs on |
+| Editor | For |
 |---|---|
 | Mario Kart 7 | 3DS |
 | Kid Icarus: Uprising | 3DS |
